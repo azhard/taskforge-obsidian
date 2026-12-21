@@ -1,0 +1,10 @@
+{
+  "id": "taskforge",
+  "name": "TaskForge",
+  "version": "1.0.0",
+  "minAppVersion": "1.8.7",
+  "description": "Today, Upcoming and board views of the tasks already in your vault, and quick add that reads plain words. Reads Tasks and TaskNotes formats with no setup. Works with or without the TaskForge app.",
+  "author": "Azhar Dewji",
+  "authorUrl": "https://taskforge.md",
+  "isDesktopOnly": false
+}
