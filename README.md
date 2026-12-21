@@ -152,11 +152,14 @@ Nothing about the app is written into your notes, the starter note included, and
 
 A few rare completion cases aren't ported yet, and the plugin says so rather than guess: giving a task note a new task id when the vault stamps ids, reopening a task note from an archive folder, a space with its own archive folder, and dated archive paths. With the command line tool turned on, these go to it instead.
 
+## Closed source
+
+This plugin is closed source. This repository holds its releases, README and license; the source code is kept in a private repository. `main.js` includes the TaskForge app's own engine, compiled to WebAssembly from the app's code, which reads, sorts, checks off and writes tasks exactly as the app does, off Obsidian's main thread. Obsidian's directory builds each release from the private source to check that it matches the `main.js` published here.
+
 ## Help
 
 - Found a bug or have an idea? [Open an issue](https://github.com/azhard/taskforge-obsidian/issues/new).
 - What changed in each release: [CHANGELOG.md](CHANGELOG.md).
-- This repository holds the plugin's releases. The plugin runs the TaskForge app's own engine, built to WebAssembly from the app's code and run off the main thread. Its source is kept private, and Obsidian rebuilds each release from it to check that `main.js` matches.
 
 ## License
 
