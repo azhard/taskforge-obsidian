@@ -20,7 +20,7 @@ To install a release by hand, download `main.js`, `manifest.json` and `styles.cs
 
 1. **Open the sidebar** from the ribbon. Today shows what's due today and what's overdue, grouped by day. Inbox, Upcoming, Completed Today, Cancelled and Kanban are a tab away, the same six spaces the TaskForge app starts with.
 2. **Check a task off** with its box, or click it to open its card and change the dates, priority, tags or notes. Each change shows a notice with Undo.
-3. **Go further.** Run **Open TaskForge spaces in a tab** from the command palette for a full tab, or put a list in any note:
+3. **Go further.** Run **Open spaces in a tab** from the command palette for a full tab, or put a list in any note:
 
    ````md
    ```taskforge
@@ -53,7 +53,7 @@ Keep them. TaskForge reads the tasks they already manage, picks up their setting
 ### See what's next
 
 - **Sidebar:** Today, Inbox, Upcoming, Completed Today, Cancelled and Kanban, with tabs to switch between them and a count of open tasks.
-- **Full tab:** Open TaskForge spaces in a tab shows your spaces down the side and the chosen one beside it, with folding groups and full keyboard control.
+- **Full tab:** Open spaces in a tab shows your spaces down the side and the chosen one beside it, with folding groups and full keyboard control.
 - **In a note:** a `taskforge` code block shows a space inside any note and stays current as the vault changes.
 - **This note:** the open tasks of the note you're reading, above the space.
 - **Task notes:** a task note's title gets its status box, with its status, date and subtasks on a quiet line under it. Click the box to check it off, the date to postpone it, or Open card for the rest. Turn it off with the "Mark task notes" setting.
@@ -67,7 +67,7 @@ Keep them. TaskForge reads the tasks they already manage, picks up their setting
 - **Task card:** status, dates, priority, repeat, tags, notes, subtasks and custom properties, each edited in place. Open it from any list, or from the small button at the end of a task line in a note.
 - **New task and Edit:** type a task the way you'd say it, like `Call Sam fri 3pm every week #work !!`, and New task reads it with the TaskForge app's own quick add: dates, times, time ranges, repeats, priority, tags, contexts, projects, reminders, status and properties, each coloured in the line and listed under it, filling in the fields below. Press a part to keep its words as plain text. A date with no word before it lands where the app puts it (due unless you changed that), and a + beside each space or group starts a task there.
 - **Status and Postpone:** right-click a checkbox for every status, or move a task to tomorrow, next week or a date you pick.
-- **Send to TaskForge:** turn the selected lines of a note into tasks, each read by the app's quick add.
+- **Send to TaskForge:** turn the selected lines of a note into tasks, each read by the app's quick add. It's in the editor menu, and in the command palette as Turn selection into tasks.
 - **Typing a task:** on a task line, type `due fri`, `every week` or `priority high` and pick from the list; `//` shows them all.
 - **Undo:** in every notice and as a command, and only while the files are as the plugin left them.
 
@@ -85,7 +85,6 @@ Keep them. TaskForge reads the tasks they already manage, picks up their setting
 - **Your spaces:** spaces made in the app show here exactly as set up, with their filters, grouping, boards, agendas and custom properties.
 - **More boards:** a board in one of your spaces can also group by priority, a date, a tag or a property, and moving a card changes that instead.
 - **Open in TaskForge:** jump from any task, note or space to the app.
-- **Command line tool:** on desktop, an optional setting hands a few rare completion cases to TaskForge's separately installed `taskforge` tool.
 
 ![A board in the TaskForge tab](docs/screenshots/layouts-board-light.webp)
 
@@ -121,8 +120,9 @@ The plugin's own screens (the welcome page, the sidebar footer and settings) men
 
 - **No network use.** The plugin makes no network requests. Links to the TaskForge site open in your browser, and Open in TaskForge opens the app, only when you click them.
 - **No telemetry, no account, nothing to pay.** Nothing is tracked or sent, and every feature of the plugin works without the TaskForge app or a purchase.
+- **Reading your notes:** on desktop the plugin reads this vault's notes straight from disk when it loads, which loads a large vault noticeably faster than going through Obsidian. It reads only the notes Obsidian lists in this vault, never other files, and phones read through Obsidian.
+- **Clipboard:** the plugin only writes to it, when you choose Copy TaskForge link. It never reads it.
 - **Your notes change only when you change a task:** checking it off, editing it, adding one or moving a card, or when you ask for the starter note.
-- **The optional command line tool** is off until you turn it on. It runs on desktop only, as a separately installed program the plugin never bundles, downloads or installs. It reads this vault and its own settings file in your home folder.
 - **Links to the TaskForge site carry tags that say where the link is** (`utm_source=obsidian`, `utm_medium=plugin`, and a placement such as `utm_campaign=sidebar`; `utm_medium=readme` for the link above), so the site can count visits from the plugin. The tags name the link, never you or your vault, and the plugin itself sends nothing.
 
 ## About the TaskForge mentions
@@ -131,9 +131,9 @@ The plugin has no paid features. It mentions [the TaskForge app](#the-taskforge-
 
 - **Sidebar footer:** "Reminders on every device · Get the app", or "Open {space} in TaskForge" once the app is set up. Hide it with its x or the "Show the TaskForge app line" setting.
 - **Empty space:** a line with "Learn more" under a space with no tasks, only while the footer is on.
-- **About the TaskForge app window:** four reasons, more folded underneath, and a Get TaskForge button. It opens only from the footer, "Learn more" or the "About the TaskForge app" command, which is hidden once the app is set up.
+- **About window:** four reasons, more folded underneath, and a Get TaskForge button. It opens only from the footer, "Learn more" or the "About the app" command, which is hidden once the app is set up.
 - **Open in TaskForge:** a button on the task card (task lines have a small button that opens the card, turned off with the "Card buttons on task lines" setting), items in task, file and editor menus, and commands. The first time one is used in a vault the app hasn't opened, a short window explains the app and offers a link to it.
-- **Settings:** an About TaskForge section at the end, and a link to the command line tool's page in that tool's setting.
+- **Settings:** an About the app section at the end.
 - **Welcome tab:** beside your own Today, the same tasks drawn on a phone as the app shows them, two lines on the app, a Get TaskForge button and a line on where it runs. It opens the first time the plugin opens in a vault, and again only from "Show the welcome again". Once the app is set up, the phone stays with one line and no button.
 
 Nothing about the app is written into your notes, the starter note included, and no feature waits on the app or a purchase. This follows Obsidian's developer policies, which allow static mentions inside a plugin's own interface when the README says so.
@@ -150,7 +150,7 @@ Nothing about the app is written into your notes, the starter note included, and
 - Testing on a real phone. The phone layout has been checked in Obsidian's own phone mode on desktop.
 - Spaces with more than 400 tasks show the first 400, with a line saying so.
 
-A few rare completion cases aren't ported yet, and the plugin says so rather than guess: giving a task note a new task id when the vault stamps ids, reopening a task note from an archive folder, a space with its own archive folder, and dated archive paths. With the command line tool turned on, these go to it instead.
+A few rare completion cases aren't ported yet, and the plugin says so rather than guess: giving a task note a new task id when the vault stamps ids, reopening a task note from an archive folder, a space with its own archive folder, and dated archive paths. For these, it points you to the TaskForge app.
 
 ## Closed source
 

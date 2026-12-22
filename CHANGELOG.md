@@ -2,6 +2,15 @@
 
 What changed in each release of TaskForge for Obsidian. Versions match the tags on GitHub.
 
+## 1.0.1
+
+- Settings show up in Obsidian's own settings search, on Obsidian 1.13 and newer.
+- Commands no longer repeat "TaskForge" after the palette's "TaskForge:" prefix. Send selection to TaskForge is now Turn selection into tasks; hotkeys you set keep working.
+- Popout windows: checkboxes, priority colours, focus and screen reader announcements now work there as in the main window.
+- Quick add follows Obsidian's language setting through Obsidian's own API.
+- Removed the optional command line tool setting. The plugin no longer runs any outside program.
+- Tidier code and styles, following Obsidian's review guidelines.
+
 ## 1.0.0
 
 The first public release.

@@ -1,0 +1,7070 @@
+/* 00-base.css */
+/*
+ * TaskForge for Obsidian.
+ *
+ * Built on Obsidian's own variables, so it follows any theme, with TaskForge's
+ * touches on top, taken from the app's design tokens: the mint accent (used
+ * sparingly: marks, today, focus), the app's checkbox and chips, priority
+ * colours, group headings at row size in bold, 1px rules and small radii, no
+ * shadows.
+ */
+
+body.theme-light {
+  --tf-mint: #1d6459;
+  /* The app's selection tint: 10% of the accent on light, 20% on dark. */
+  --tf-select-mix: 10%;
+  /* The tint over a column a dragged card can land in. */
+  --tf-drop-mix: 7%;
+  --tf-closed-opacity: 0.62;
+}
+
+body.theme-dark {
+  --tf-mint: #7fd4c2;
+  --tf-select-mix: 20%;
+  --tf-drop-mix: 13%;
+  --tf-closed-opacity: 0.52;
+}
+
+body {
+  /* TaskForge's priority palette. */
+  --tf-p-highest: #f44336;
+  --tf-p-high: #c87a2e;
+  --tf-p-medium: #d4bb49;
+  --tf-p-low: #4b90c9;
+  --tf-p-lowest: #697a83;
+  /* Chip glyphs: each property's hue, muted as the app mutes them. */
+  --tf-hue-due: #c04770;
+  --tf-hue-scheduled: #1e7870;
+  --tf-hue-start: #3397c4;
+  --tf-hue-repeat: #6e539e;
+  --tf-hue-note: #697a82;
+  --tf-hue-tag: #4b91c9;
+}
+
+body.theme-dark {
+  --tf-hue-scheduled: #3a9c92;
+  --tf-hue-repeat: #9580c4;
+}
+
+.tf-view {
+  --tf-ink: var(--text-normal);
+  --tf-ink-soft: var(--text-muted);
+  --tf-ink-faint: var(--text-faint);
+  --tf-rule: var(--background-modifier-border);
+  --tf-hover: var(--background-modifier-hover);
+  --tf-overdue: var(--color-red);
+  /* Red text for small type, darkened toward the ink so it reads at 4.5:1. */
+  --tf-overdue-text: color-mix(in srgb, var(--color-red) 75%, var(--tf-ink));
+  --tf-done: var(--color-green);
+  --tf-mono: var(--font-monospace);
+  --tf-bg: var(--background-secondary);
+
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: var(--tf-ink);
+}
+
+.workspace-leaf-content[data-type="taskforge-spaces"] .view-content.tf-view-content {
+  padding: 0;
+  overflow: hidden;
+}
+
+/* ------------------------------------------------------------- header */
+
+.tf-header {
+  padding: 10px 12px 4px;
+}
+
+.tf-spaces {
+  display: flex;
+  gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0 -6px;
+  padding: 0 6px 8px;
+}
+
+.tf-spaces::-webkit-scrollbar {
+  display: none;
+}
+
+.tf-view button.tf-space-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  height: 28px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--tf-ink-soft);
+  font-size: var(--font-ui-small);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.tf-view button.tf-space-tab:hover {
+  background: var(--tf-hover);
+  color: var(--tf-ink);
+}
+
+.tf-view button.tf-space-tab.is-active {
+  background: color-mix(in srgb, var(--tf-space-color, var(--tf-mint)) var(--tf-select-mix), transparent);
+  color: var(--tf-ink);
+  font-weight: 600;
+}
+
+.tf-view button.tf-space-tab:focus-visible {
+  outline: 1px solid var(--tf-mint);
+  outline-offset: -1px;
+}
+
+.tf-space-icon {
+  display: inline-flex;
+  --icon-size: 15px;
+  --icon-stroke: 1.75px;
+  color: var(--tf-space-color, var(--tf-ink-soft));
+}
+
+.tf-space-name {
+  white-space: nowrap;
+}
+
+.tf-space-count {
+  font-family: var(--tf-mono);
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--tf-ink-soft);
+}
+
+.tf-title-block {
+  padding: 6px 2px 2px;
+}
+
+.tf-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--tf-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: var(--tf-ink-soft);
+}
+
+.tf-eyebrow-mark {
+  color: var(--tf-space-color, var(--tf-mint));
+  font-size: 11px;
+}
+
+.tf-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.tf-view h2.tf-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--tf-ink);
+}
+
+.tf-title-count {
+  font-family: var(--tf-mono);
+  font-size: 13px;
+  color: var(--tf-ink-soft);
+}
+
+/* --------------------------------------------------------------- body */
+
+.tf-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 6px 20px;
+}
+
+.tf-section + .tf-section {
+  margin-top: 8px;
+}
+
+.tf-section-name {
+  padding: 14px 8px 2px;
+  font-family: var(--tf-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tf-ink-soft);
+}
+
+.tf-group {
+  margin-top: 8px;
+}
+
+.tf-group-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: var(--tf-bg);
+  font-size: var(--font-ui-small);
+  font-weight: 700;
+  color: var(--tf-ink);
+  cursor: pointer;
+  user-select: none;
+}
+
+.tf-group-header:focus-visible {
+  outline: 1px solid var(--tf-mint);
+  outline-offset: -1px;
+}
+
+.tf-group-header.is-past .tf-group-title {
+  color: var(--tf-overdue-text);
+}
+
+.tf-group-count {
+  font-family: var(--tf-mono);
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--tf-ink-soft);
+}
+
+.tf-group-chevron {
+  order: 3;
+  margin-left: auto;
+  display: inline-flex;
+  --icon-size: 14px;
+  color: var(--tf-ink-soft);
+  opacity: 0;
+  transition: opacity 120ms ease, transform 200ms ease;
+}
+
+.tf-group-header:hover .tf-group-chevron,
+.tf-group-header.is-collapsed .tf-group-chevron {
+  opacity: 1;
+}
+
+.tf-group-header.is-collapsed .tf-group-chevron {
+  transform: rotate(-90deg);
+}
+
+/* ---------------------------------------------------------------- rows */
+
+.tf-row {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+.tf-row:hover {
+  background: var(--tf-hover);
+}
+
+.tf-row:focus-visible {
+  outline: 1px solid var(--tf-mint);
+  outline-offset: -1px;
+}
+
+.tf-row.is-subtask {
+  padding-left: 34px;
+}
+
+/*
+ * A done task: struck through, its words in the muted colour. Only its marks
+ * fade, so the words still read at 4.5:1 (fading muted text on top of the
+ * muted colour took it under that).
+ */
+.tf-row.is-closed .tf-check,
+.tf-row.is-closed .tf-chip-icon,
+.tf-row.is-closed .tf-prop-ring,
+.tf-row.is-closed .tf-prop-disc {
+  opacity: var(--tf-closed-opacity);
+}
+
+.tf-row.is-closed .tf-row-meta .tf-chip {
+  --tf-chip-hue: var(--tf-ink-soft);
+  color: var(--tf-ink-soft);
+}
+
+.tf-row-main {
+  flex: 1;
+  min-width: 0;
+}
+
+/* The app's row title: the interface font, medium weight; a parent is bolder. */
+.tf-row-title {
+  font-size: var(--font-ui-small);
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--tf-ink);
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tf-row.has-subtasks .tf-row-title {
+  font-weight: 600;
+}
+
+/* Optional: task lines in monospace, the way they look in the Markdown. */
+.tf-font-mono .tf-row-title {
+  font-family: var(--tf-mono);
+  font-size: calc(var(--font-ui-small) - 0.5px);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.tf-font-mono .tf-row.has-subtasks .tf-row-title {
+  font-weight: 600;
+}
+
+.tf-row.is-closed .tf-row-title {
+  color: var(--tf-ink-soft);
+  text-decoration: line-through;
+  text-decoration-color: var(--tf-ink-faint);
+}
+
+/*
+ * The status mark, drawn like the app's checkbox (see src/view/glyph.ts).
+ * Read only: it shows the state, it doesn't change it. The ring takes the
+ * priority colour at 80%; with no priority it's a quiet neutral.
+ */
+.tf-check {
+  --tf-ring: color-mix(in srgb, var(--tf-ink) 50%, transparent);
+  flex: 0 0 auto;
+  display: inline-flex;
+  width: 16px;
+  height: 16px;
+  margin-top: 1.5px;
+}
+
+.tf-priority-highest { --tf-ring: color-mix(in srgb, var(--tf-p-highest) 80%, transparent); }
+.tf-priority-high { --tf-ring: color-mix(in srgb, var(--tf-p-high) 80%, transparent); }
+.tf-priority-medium { --tf-ring: color-mix(in srgb, var(--tf-p-medium) 80%, transparent); }
+.tf-priority-low { --tf-ring: color-mix(in srgb, var(--tf-p-low) 80%, transparent); }
+.tf-priority-lowest { --tf-ring: color-mix(in srgb, var(--tf-p-lowest) 80%, transparent); }
+
+.tf-glyph {
+  display: block;
+  overflow: visible;
+}
+
+.tf-glyph-ring {
+  fill: none;
+  stroke: var(--tf-ring);
+  stroke-width: 1px;
+}
+
+.tf-glyph-half {
+  fill: var(--tf-ring);
+  opacity: 0.5;
+}
+
+.tf-glyph-fill {
+  fill: #888888;
+}
+
+.tf-glyph-tick,
+.tf-glyph-mark {
+  fill: none;
+  stroke-width: 1.5px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tf-glyph-tick {
+  stroke: #ffffff;
+}
+
+.tf-glyph-mark {
+  stroke: var(--tf-ring);
+}
+
+.tf-glyph-dot {
+  fill: var(--tf-ring);
+}
+
+/* Meta chips, as in the app: a quiet surface, a 1px edge, a coloured glyph. */
+.tf-row-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.tf-chip {
+  --tf-chip-hue: var(--tf-ink-soft);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  height: 20px;
+  padding: 0 6px;
+  border: 1px solid color-mix(in srgb, var(--tf-ink) 12%, transparent);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--tf-ink) 5%, transparent);
+  color: color-mix(in srgb, var(--tf-ink) 80%, transparent);
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  line-height: 1;
+  --icon-size: 12px;
+  --icon-stroke: 2px;
+}
+
+.tf-chip-icon {
+  display: inline-flex;
+  color: var(--tf-chip-hue);
+}
+
+.tf-chip-icon-only {
+  padding: 0 4px;
+}
+
+.tf-chip-date.is-due { --tf-chip-hue: var(--tf-hue-due); }
+.tf-chip-date.is-scheduled { --tf-chip-hue: var(--tf-hue-scheduled); }
+.tf-chip-date.is-start { --tf-chip-hue: var(--tf-hue-start); }
+.tf-chip-repeat { --tf-chip-hue: var(--tf-hue-repeat); }
+.tf-chip-note { --tf-chip-hue: var(--tf-hue-note); }
+
+.tf-chip-date.is-today {
+  --tf-chip-hue: var(--tf-mint);
+}
+
+.tf-chip-date.is-overdue {
+  --tf-chip-hue: var(--tf-overdue);
+  border-color: color-mix(in srgb, var(--tf-overdue) 30%, transparent);
+  background: color-mix(in srgb, var(--tf-overdue) 8%, transparent);
+  color: var(--tf-overdue-text);
+}
+
+.tf-chip-blocked {
+  --tf-chip-hue: var(--tf-p-high);
+}
+
+/* Tags take the category tint: their hue at 12%, the label at 80%. */
+.tf-chip-tag {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--tf-hue-tag) 12%, transparent);
+  /* 60% hue keeps small tag text at 4.5:1 or better in Obsidian's light and dark themes. */
+  color: color-mix(in srgb, var(--tf-hue-tag) 60%, var(--tf-ink));
+}
+
+.tf-chip-note {
+  max-width: 14em;
+  border-color: transparent;
+  background: transparent;
+  padding: 0 2px;
+  color: var(--tf-ink-soft);
+  font-weight: 400;
+}
+
+.tf-chip-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tf-row-actions {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.tf-row:hover .tf-row-actions,
+.tf-row:focus-within .tf-row-actions {
+  opacity: 1;
+}
+
+.tf-view .tf-row-action {
+  --icon-size: 14px;
+  padding: 4px;
+  border: none;
+  border-radius: 5px;
+  color: var(--tf-mint);
+  /* Same colour as the hovered row behind it. */
+  background-color: var(--tf-bg);
+  box-shadow: inset 0 0 0 100px var(--tf-hover);
+}
+
+.tf-view .tf-row-action:hover {
+  box-shadow: inset 0 0 0 100px var(--background-modifier-active-hover);
+}
+
+.is-mobile .tf-row-actions {
+  display: none;
+}
+
+.tf-list-cap {
+  padding: 14px 8px 4px;
+  font-size: var(--font-ui-smaller);
+  color: var(--tf-ink-soft);
+  text-align: center;
+}
+
+/* -------------------------------------------------------- empty states */
+
+.tf-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 56px 24px;
+  text-align: center;
+}
+
+.tf-empty-mark {
+  margin-bottom: 8px;
+  font-family: var(--tf-mono);
+  font-size: 22px;
+  letter-spacing: 0.04em;
+  color: var(--tf-mint);
+}
+
+.tf-empty-title {
+  font-size: var(--font-ui-medium);
+  font-weight: 600;
+  color: var(--tf-ink);
+}
+
+.tf-empty-hint {
+  max-width: 22em;
+  font-size: var(--font-ui-smaller);
+  line-height: 1.5;
+  color: var(--tf-ink-soft);
+}
+
+.tf-message {
+  flex: 1;
+  justify-content: center;
+}
+
+/* -------------------------------------------------------------- footer */
+
+.tf-footer {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  border-top: 1px solid var(--tf-rule);
+  padding: 4px 6px 4px 12px;
+}
+
+/*
+ * On desktop, Obsidian's status bar floats over the bottom of the right
+ * sidebar. Leave room for it so the line stays readable and clickable.
+ */
+body:not(.is-mobile) .mod-right-split .tf-footer {
+  padding-bottom: calc(4px + var(--tf-status-bar-room, 28px));
+}
+
+/* On phones, the drawer fades the bottom 48px of a view into its vault switcher. */
+.is-mobile .workspace-drawer .tf-footer {
+  padding-bottom: 48px;
+}
+
+.tf-view a.tf-footer-link {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  font-size: var(--font-ui-smaller);
+  color: var(--tf-ink-soft);
+  text-decoration: none;
+  transition: color 120ms ease;
+}
+
+.tf-view a.tf-footer-link:hover {
+  color: var(--tf-ink);
+}
+
+.tf-footer-mark {
+  flex-shrink: 0;
+  font-family: var(--tf-mono);
+  font-size: 11px;
+  color: var(--tf-mint);
+}
+
+.tf-footer-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tf-footer-cta {
+  flex-shrink: 0;
+  font-weight: 600;
+  color: var(--tf-mint);
+}
+
+.tf-view .tf-footer-hide {
+  flex-shrink: 0;
+  --icon-size: 13px;
+  padding: 3px;
+  color: var(--tf-ink-soft);
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.tf-footer:hover .tf-footer-hide,
+.tf-footer:focus-within .tf-footer-hide,
+.is-mobile .tf-view .tf-footer-hide {
+  opacity: 1;
+}
+
+/* An empty space: one quiet line about the app under the usual words. */
+.tf-empty-app {
+  max-width: 22em;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--tf-rule);
+  font-size: var(--font-ui-smaller);
+  line-height: 1.5;
+  color: var(--tf-ink-soft);
+}
+
+.tf-view a.tf-empty-app-link {
+  color: var(--tf-mint);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.tf-view a.tf-empty-app-link:hover {
+  text-decoration: underline;
+}
+
+/* ------------------------------------------------- buttons on task lines */
+
+.tf-line-button {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  margin-left: 6px;
+  padding: 2px;
+  border-radius: 4px;
+  --icon-size: 13px;
+  --icon-stroke: 2px;
+  color: var(--tf-mint);
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity 120ms ease;
+}
+
+/*
+ * The icon (Lucide's maximize-2) is drawn here, not as an SVG: Reading view
+ * puts a button on every task line, and thousands of SVGs are slow to lay out.
+ */
+.tf-line-button::before {
+  content: "";
+  width: var(--icon-size);
+  height: var(--icon-size);
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 3h6v6'/%3E%3Cpath d='m21 3-7 7'/%3E%3Cpath d='m3 21 7-7'/%3E%3Cpath d='M9 21H3v-6'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 3h6v6'/%3E%3Cpath d='m21 3-7 7'/%3E%3Cpath d='m3 21 7-7'/%3E%3Cpath d='M9 21H3v-6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.cm-line:hover .tf-line-button,
+li.task-list-item:hover > .tf-line-button {
+  opacity: 0.7;
+}
+
+.tf-line-button:hover {
+  opacity: 1 !important;
+  background: var(--background-modifier-hover);
+}
+
+.is-mobile .tf-line-button {
+  opacity: 0.45;
+}
+
+/* ------------------------------------------------ a space in a note */
+
+.tf-embed {
+  --tf-bg: var(--background-primary);
+  height: auto;
+  margin: 4px 0;
+  border: 1px solid var(--tf-rule);
+  border-radius: 8px;
+  background: var(--background-primary);
+  font-family: var(--font-interface);
+  overflow: hidden;
+}
+
+.tf-embed-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px 8px 14px;
+  border-bottom: 1px solid var(--tf-rule);
+}
+
+.tf-embed-icon {
+  display: inline-flex;
+  --icon-size: 16px;
+  --icon-stroke: 1.75px;
+  color: var(--tf-space-color, var(--tf-mint));
+}
+
+.tf-embed-title {
+  font-size: var(--font-ui-medium);
+  font-weight: 700;
+  color: var(--tf-ink);
+}
+
+.tf-embed-count {
+  font-family: var(--tf-mono);
+  font-size: 12px;
+  color: var(--tf-ink-soft);
+}
+
+.tf-embed-spacer {
+  flex: 1;
+}
+
+.tf-view .tf-embed-action {
+  --icon-size: 15px;
+  padding: 4px;
+  color: var(--tf-ink-soft);
+}
+
+.tf-view .tf-embed-action:last-child {
+  color: var(--tf-mint);
+}
+
+.tf-embed-body {
+  padding: 2px 6px 6px;
+}
+
+.tf-embed .tf-group-header {
+  position: static;
+  background: transparent;
+}
+
+.tf-embed .tf-group.is-first {
+  margin-top: 4px;
+}
+
+/* limit: all, or more than a board: the embed scrolls in a box of its own,
+   and its group headings stick to the box's top as in the sidebar. */
+.tf-embed-body.is-scroll {
+  max-height: min(70vh, 640px);
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  padding-top: 0;
+}
+
+/* As in the main view: room above the first heading that sticky headings cover. */
+.tf-embed-body.is-scroll::before {
+  content: "";
+  display: block;
+  height: 2px;
+}
+
+.tf-embed-body.is-scroll .tf-group-header {
+  position: sticky;
+  background: var(--tf-bg);
+}
+
+.tf-embed .tf-empty {
+  padding: 28px 20px;
+}
+
+.tf-embed-more {
+  padding: 8px 14px;
+  border-top: 1px solid var(--tf-rule);
+  font-size: var(--font-ui-smaller);
+  color: var(--tf-ink-soft);
+  cursor: pointer;
+}
+
+.tf-embed-more:hover {
+  color: var(--tf-mint);
+}
+
+/* Options in the block that couldn't be used, said under its header. */
+.tf-embed-note {
+  display: flex;
+  gap: 8px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--tf-rule);
+  background: color-mix(in srgb, var(--color-orange) 7%, transparent);
+  font-size: var(--font-ui-smaller);
+  line-height: 1.45;
+  color: var(--tf-ink-soft);
+}
+
+.tf-embed-note-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  margin-top: 1px;
+  --icon-size: 14px;
+  color: var(--color-orange);
+}
+
+.tf-embed-more:focus-visible {
+  outline: 2px solid var(--tf-mint);
+  outline-offset: -2px;
+}
+
+/* Reading view and Live Preview wrap the block; keep Obsidian's code styling off it. */
+.block-language-taskforge {
+  margin: 0;
+}
+
+/* --------------------------------------------------------- app modal */
+
+.tf-app-modal .modal-content {
+  padding-top: 4px;
+}
+
+.tf-app-modal-mark {
+  font-family: var(--font-monospace);
+  font-size: 18px;
+  color: var(--tf-mint);
+}
+
+.tf-app-modal h2.tf-app-modal-title {
+  margin: 8px 0 4px;
+  font-size: var(--font-ui-large);
+  font-weight: 700;
+}
+
+.tf-app-modal p {
+  margin: 8px 0;
+  line-height: 1.5;
+}
+
+.tf-app-modal-soft {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.tf-app-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+/* ------------------------------------------------------------- pitch */
+/* What the TaskForge app adds: four reasons, the rest folded away. Used in
+   settings and the app windows. */
+
+.tf-pitch {
+  container-type: inline-size;
+}
+
+.tf-pitch-reasons {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px 22px;
+}
+
+@container (min-width: 440px) {
+  .tf-pitch-reasons {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.tf-pitch-reason {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.tf-pitch-icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  margin-top: 2px;
+  --icon-size: 16px;
+  --icon-stroke: 2px;
+  color: var(--tf-mint);
+}
+
+.tf-pitch-title {
+  font-weight: 600;
+  font-size: var(--font-ui-small);
+  color: var(--text-normal);
+  line-height: 1.35;
+}
+
+.tf-pitch-text {
+  margin-top: 2px;
+  font-size: var(--font-ui-small);
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.tf-pitch-more {
+  margin-top: 14px;
+}
+
+.tf-pitch-more-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  list-style: none;
+  cursor: var(--cursor);
+  font-size: var(--font-ui-small);
+  font-weight: 500;
+  color: var(--text-muted);
+  border-radius: var(--radius-s);
+  padding: 2px 4px 2px 0;
+}
+
+.tf-pitch-more-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.tf-pitch-more-toggle:hover {
+  color: var(--text-normal);
+}
+
+.tf-pitch-more-toggle:focus-visible {
+  box-shadow: 0 0 0 2px var(--background-modifier-border-focus);
+  outline: none;
+}
+
+.tf-pitch-more-chevron {
+  display: inline-flex;
+  --icon-size: 14px;
+  transition: transform 120ms ease;
+}
+
+.tf-pitch-more[open] .tf-pitch-more-chevron {
+  transform: rotate(90deg);
+}
+
+ul.tf-pitch-more-list {
+  margin: 8px 0 0;
+  padding-inline-start: 18px;
+  font-size: var(--font-ui-small);
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+ul.tf-pitch-more-list li {
+  margin: 4px 0;
+}
+
+ul.tf-pitch-more-list li::marker {
+  color: var(--text-faint);
+}
+
+.tf-pitch-fine {
+  margin-top: 14px;
+  font-size: var(--font-ui-smaller);
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tf-pitch-more-chevron {
+    transition: none;
+  }
+}
+
+.tf-about-modal.modal {
+  width: min(560px, calc(100vw - 32px));
+}
+
+.tf-app-modal p.tf-app-modal-lead {
+  margin: 6px 0 18px;
+  color: var(--text-muted);
+}
+
+.tf-app-modal .tf-pitch + .tf-app-modal-soft,
+.tf-app-modal .tf-pitch ~ p {
+  margin-top: 16px;
+}
+
+/* ------------------------------------------------------------ settings */
+
+.tf-settings-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+  font-size: var(--font-ui-small);
+  color: var(--text-muted);
+}
+
+.tf-mark {
+  flex-shrink: 0;
+  font-family: var(--font-monospace);
+  color: var(--tf-mint);
+}
+
+.tf-settings-about .setting-item-description p {
+  margin: 0 0 6px;
+}
+
+.tf-settings-about .setting-item-description p:last-child {
+  margin: 8px 0 0;
+}
+
+.tf-settings-about .setting-item-description ul {
+  margin: 0;
+  padding-inline-start: 18px;
+}
+
+.tf-settings-about .setting-item-description li {
+  margin: 2px 0;
+}
+
+.tf-settings-about .setting-item-description li::marker {
+  color: var(--tf-mint);
+}
+
+.tf-settings-about .setting-item-control {
+  align-self: flex-end;
+}
+
+.tf-settings-about.is-pitch {
+  padding: 4px 0 0;
+}
+
+.tf-settings-about.is-pitch p.tf-settings-about-lead {
+  margin: 0 0 16px;
+  font-size: var(--font-ui-small);
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.tf-settings-about-action {
+  margin: 16px 0 8px;
+}
+
+a.tf-settings-status-link {
+  color: var(--text-accent);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tf-view *,
+  .tf-line-button {
+    transition: none !important;
+  }
+}
+
+/* The view in a main tab sits on the note background. */
+.mod-root .tf-view {
+  --tf-bg: var(--background-primary);
+}
+
+/* Phones: Obsidian's lists use larger text and taller rows there. */
+.is-phone .tf-row {
+  padding: 9px 8px;
+}
+
+.is-phone .tf-row-title,
+.is-phone .tf-group-header {
+  font-size: var(--font-ui-medium);
+}
+
+.is-phone .tf-check {
+  margin-top: 3px;
+}
+
+.is-phone .tf-chip {
+  height: 22px;
+  font-size: 12.5px;
+}
+
+/* ------------------------------------------------------- accessibility */
+
+/* Focus: a 2px ring in the accent, drawn inside so nothing clips it. */
+.tf-view .tf-row:focus-visible,
+.tf-view .tf-group-header:focus-visible,
+.tf-view button.tf-space-tab:focus-visible,
+.tf-view .tf-row-action:focus-visible,
+.tf-view .tf-embed-action:focus-visible,
+.tf-view a.tf-footer-link:focus-visible,
+.tf-view .tf-footer-hide:focus-visible,
+.tf-view a.tf-empty-app-link:focus-visible {
+  outline: 2px solid var(--tf-mint);
+  outline-offset: -2px;
+  box-shadow: none;
+}
+
+/* The row's own button shows while its row has focus or the pointer. */
+.tf-row-item {
+  display: block;
+}
+
+/* Long lists draw only the rows in and near view; blank space of the same
+   height stands in for the rest. Each row is measured as drawn, so nothing
+   inside one may push past its edges. */
+.tf-virtual-scroller {
+  overflow-anchor: none;
+}
+
+.tf-virtual:not(.tf-rows),
+.tf-virtual .tf-group,
+.tf-virtual .tf-row-item {
+  display: flow-root;
+}
+
+.tf-virtual-gap {
+  pointer-events: none;
+}
+
+/* Space switcher rows. */
+.tf-space-suggestion {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tf-space-suggestion-icon {
+  display: inline-flex;
+  --icon-size: 15px;
+  color: var(--text-muted);
+}
+
+.tf-space-suggestion-name {
+  flex: 1;
+}
+
+.tf-space-suggestion-count {
+  font-family: var(--font-monospace);
+  font-size: var(--font-ui-smaller);
+  color: var(--text-muted);
+}
+
+/* No sliding, fading or spinning for readers who asked for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  .tf-view *,
+  .tf-view *::before,
+  .tf-view *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* More contrast on request: every label at full ink, firmer rules and rings. */
+@media (prefers-contrast: more) {
+  .tf-view {
+    --tf-ink-soft: var(--text-normal);
+    --tf-ink-faint: var(--text-muted);
+    --tf-rule: var(--text-muted);
+  }
+  .tf-chip {
+    border-color: var(--text-muted);
+    color: var(--text-normal);
+  }
+  .tf-check {
+    --tf-ring: var(--text-normal);
+  }
+  .tf-priority-highest { --tf-ring: var(--tf-p-highest); }
+  .tf-priority-high { --tf-ring: var(--tf-p-high); }
+  .tf-priority-medium { --tf-ring: color-mix(in srgb, var(--tf-p-medium) 70%, var(--text-normal)); }
+  .tf-priority-low { --tf-ring: var(--tf-p-low); }
+  .tf-priority-lowest { --tf-ring: var(--tf-p-lowest); }
+  .tf-row.is-closed .tf-check,
+  .tf-row.is-closed .tf-chip-icon {
+    opacity: 0.8;
+  }
+}
+
+/* Windows high contrast: let the system colours through. */
+@media (forced-colors: active) {
+  .tf-glyph rect,
+  .tf-glyph path,
+  .tf-glyph line {
+    stroke: CanvasText;
+  }
+  .tf-glyph .tf-glyph-fill {
+    fill: CanvasText;
+  }
+  .tf-chip {
+    border: 1px solid CanvasText;
+  }
+  .tf-view button.tf-space-tab.is-active,
+  .tf-row:focus-visible {
+    outline: 2px solid Highlight;
+  }
+}
+
+/* With the TaskForge command line tool on, the box checks a task off. */
+.tf-check.is-actionable {
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.tf-check.is-actionable:hover .tf-glyph-ring {
+  stroke-width: 2;
+}
+
+.tf-check.is-completing {
+  opacity: 0.5;
+}
+
+.tf-settings-cli {
+  margin: -4px 0 12px;
+  padding: 8px 12px;
+  border-radius: var(--radius-s);
+  background: var(--background-secondary);
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+/* TaskForge's [◇] mark (src/view/logo.ts). The brackets take the text color
+   and the diamond TaskForge's mint, as in the app icon. */
+.tf-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-normal);
+  line-height: 0;
+}
+
+.tf-logo svg {
+  width: var(--tf-logo-size, 16px);
+  height: var(--tf-logo-size, 16px);
+  stroke-width: unset;
+}
+
+.tf-empty-mark.tf-logo { --tf-logo-size: 36px; }
+.tf-footer-mark.tf-logo { --tf-logo-size: 15px; }
+.tf-app-modal-mark.tf-logo { --tf-logo-size: 44px; }
+.tf-mark.tf-logo { --tf-logo-size: 18px; }
+
+.tf-eyebrow-mark {
+  display: inline-flex;
+  line-height: 0;
+}
+
+.tf-eyebrow-mark svg {
+  width: 11px;
+  height: 11px;
+  stroke-width: unset;
+}
+
+/* Obsidian draws icons with stroke-width 2 on the svg; the mark carries its
+   own widths, so the inherited one is cleared. */
+svg.svg-icon.taskforge,
+svg.svg-icon.taskforge-mark {
+  stroke-width: unset;
+}
+
+/* 40-editing.css */
+/*
+ * Editing: the task window (new and edit), the status and postpone menus,
+ * the add buttons in the sidebar, notices with Undo, and the brief mark on a
+ * task that was just added or saved. Colours come from Obsidian's variables
+ * and TaskForge's property hues in 00-base.css, so every theme fits.
+ */
+
+body {
+  --tf-hue-context: #9c4fb0;
+  --tf-hue-project: #b08600;
+}
+
+.theme-dark {
+  --tf-hue-context: #c38ad1;
+  --tf-hue-project: #d9b13a;
+}
+
+/* The window and menus sit outside the sidebar, so they take its ink and rules here. */
+.tf-task-modal,
+.tf-status-menu,
+.tf-postpone-menu,
+.notice:has(.tf-notice-actions) {
+  --tf-ink: var(--text-normal);
+  --tf-ink-soft: var(--text-muted);
+  --tf-ink-faint: var(--text-faint);
+  --tf-rule: var(--background-modifier-border);
+  --tf-hover: var(--background-modifier-hover);
+  --tf-overdue: var(--color-red);
+  --tf-overdue-text: color-mix(in srgb, var(--color-red) 75%, var(--tf-ink));
+  --tf-mono: var(--font-monospace);
+}
+
+@media (prefers-contrast: more) {
+  .tf-task-modal,
+  .tf-status-menu {
+    --tf-ink-soft: var(--text-normal);
+    --tf-ink-faint: var(--text-muted);
+    --tf-rule: var(--text-muted);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tf-task-modal *,
+  .tf-row-item.tf-just-changed * {
+    transition: none !important;
+  }
+}
+
+/* ------------------------------------------------------------- window */
+
+.modal.tf-task-modal {
+  width: min(580px, calc(100vw - 32px));
+  padding: 20px 22px 16px;
+}
+
+.tf-task-modal .modal-content {
+  margin: 0;
+}
+
+.tf-task-modal:not(.tf-pick-date-modal) .modal-header {
+  display: none;
+}
+
+.tf-tm-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 36px 0 28px;
+  color: var(--tf-ink-soft);
+}
+
+.tf-tm-loading .tf-empty-mark {
+  color: var(--tf-mint);
+}
+
+.tf-tm-head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  row-gap: 6px;
+}
+
+.tf-tm-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-family: var(--tf-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tf-ink-soft);
+}
+
+.tf-tm-mark {
+  display: inline-flex;
+  color: var(--tf-mint);
+}
+
+.tf-tm-mark svg {
+  width: 15px;
+  height: 15px;
+}
+
+.tf-tm-eyebrow-space {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--tf-ink);
+}
+
+.tf-tm-title {
+  grid-column: 1 / -1;
+}
+
+.tf-task-modal input.tf-tm-title {
+  width: 100%;
+  height: auto;
+  padding: 6px 0 8px;
+  border: none;
+  border-bottom: 1px solid var(--tf-rule);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: 1.35em;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--tf-ink);
+}
+
+.tf-task-modal input.tf-tm-title:focus {
+  border-bottom-color: var(--tf-mint);
+  box-shadow: none;
+}
+
+.tf-task-modal input.tf-tm-title.is-invalid {
+  border-bottom-color: var(--text-error);
+}
+
+.tf-task-modal input.tf-tm-title::placeholder {
+  color: var(--tf-ink-faint);
+  font-weight: 500;
+}
+
+/* The status, at the top right of the edit window. */
+.tf-tm-status {
+  /* Clear of the window's close button. */
+  margin-right: 30px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 13px;
+  font-size: var(--font-ui-smaller);
+  font-weight: 500;
+  color: var(--tf-ink);
+  background: var(--background-modifier-hover);
+  box-shadow: none;
+}
+
+.tf-tm-status .tf-check {
+  margin: 0;
+}
+
+.tf-tm-status.is-changed {
+  background: color-mix(in srgb, var(--tf-mint) 14%, transparent);
+}
+
+.tf-tm-status-chevron {
+  display: inline-flex;
+  --icon-size: 12px;
+  color: var(--tf-ink-soft);
+}
+
+.tf-tm-space-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--tf-mint) 9%, transparent);
+  font-size: var(--font-ui-smaller);
+  color: var(--tf-ink);
+}
+
+.tf-tm-space-icon {
+  display: inline-flex;
+  margin-top: 1px;
+  --icon-size: 13px;
+  color: var(--tf-mint);
+}
+
+/* ------------------------------------------------------------- fields */
+
+.tf-tm-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 12px;
+}
+
+.tf-tm-row {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  align-items: start;
+  column-gap: 12px;
+  padding: 3px 0;
+}
+
+.tf-tm-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  font-size: var(--font-ui-small);
+  color: var(--tf-ink-soft);
+}
+
+.tf-tm-label-icon {
+  display: inline-flex;
+  --icon-size: 14px;
+  color: var(--tf-ink-faint);
+}
+
+.tf-tm-date.is-due .tf-tm-label-icon { color: var(--tf-hue-due); }
+.tf-tm-date.is-scheduled .tf-tm-label-icon { color: var(--tf-hue-scheduled); }
+.tf-tm-date.is-start .tf-tm-label-icon,
+.tf-tm-start .tf-tm-label-icon { color: var(--tf-hue-start); }
+.tf-tm-repeat .tf-tm-label-icon { color: var(--tf-hue-repeat); }
+.tf-tm-chips-row .tf-tm-label-icon { color: var(--tf-tm-hue); }
+
+.tf-tm-body {
+  min-width: 0;
+}
+
+.tf-tm-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  position: relative;
+}
+
+.tf-task-modal .tf-tm-input {
+  flex: 1;
+  min-width: 0;
+  height: 30px;
+}
+
+/* The clear button sits inside the date box, so every date box is the same width. */
+.tf-tm-date .tf-tm-input {
+  padding-right: 30px;
+}
+
+.tf-task-modal .tf-tm-date .tf-tm-clear {
+  position: absolute;
+  right: 34px;
+  top: 50%;
+  transform: translateY(-50%);
+  --icon-size: 13px;
+  color: var(--tf-ink-soft);
+}
+
+.tf-tm-row.is-invalid .tf-tm-input,
+.tf-tm-row.is-invalid .tf-tm-select {
+  border-color: var(--text-error);
+}
+
+.tf-task-modal .tf-tm-icon-button {
+  flex: 0 0 auto;
+  padding: 4px;
+  --icon-size: 15px;
+}
+
+.tf-task-modal .tf-tm-pick.is-open {
+  color: var(--tf-mint);
+  background-color: var(--background-modifier-hover);
+}
+
+.tf-tm-words {
+  margin-top: 3px;
+  font-size: var(--font-ui-smaller);
+  line-height: 1.35;
+  color: var(--tf-ink-soft);
+}
+
+.tf-tm-words:empty {
+  display: none;
+}
+
+.tf-tm-words-main {
+  font-weight: 600;
+  color: color-mix(in srgb, var(--tf-mint) 80%, var(--tf-ink));
+}
+
+.tf-tm-date.is-due .tf-tm-words-main { color: color-mix(in srgb, var(--tf-hue-due) 75%, var(--tf-ink)); }
+.tf-tm-date.is-scheduled .tf-tm-words-main { color: color-mix(in srgb, var(--tf-hue-scheduled) 75%, var(--tf-ink)); }
+.tf-tm-date.is-start .tf-tm-words-main { color: color-mix(in srgb, var(--tf-hue-start) 70%, var(--tf-ink)); }
+.tf-tm-repeat .tf-tm-words-main { color: color-mix(in srgb, var(--tf-hue-repeat) 75%, var(--tf-ink)); }
+
+.tf-tm-words-main.is-past {
+  color: var(--tf-overdue-text);
+}
+
+.tf-tm-words-iso {
+  margin-left: 6px;
+  font-family: var(--tf-mono);
+  color: var(--tf-ink-soft);
+}
+
+.tf-tm-note,
+.tf-tm-hint {
+  color: var(--tf-ink-soft);
+}
+
+.tf-tm-note {
+  margin-top: 2px;
+}
+
+.tf-tm-error {
+  color: var(--text-error);
+}
+
+.tf-tm-locked-value {
+  display: flex;
+  align-items: center;
+  min-height: 30px;
+  font-size: var(--font-ui-small);
+  color: var(--tf-ink-soft);
+}
+
+/* Priority: the six ringed boxes from the task list, with the chosen one named. */
+.tf-tm-priority-body {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tf-tm-priorities {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 8px;
+  background: var(--background-modifier-hover);
+}
+
+.tf-task-modal .tf-tm-priority {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 28px;
+  padding: 0;
+  border-radius: 6px;
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.tf-task-modal .tf-tm-priority:hover {
+  background: var(--background-modifier-active-hover);
+}
+
+.tf-task-modal .tf-tm-priority.is-selected {
+  background: var(--background-primary);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 0 0 1px color-mix(in srgb, var(--tf-ring) 60%, transparent);
+}
+
+.tf-tm-priority .tf-check {
+  margin: 0;
+}
+
+.tf-tm-priority[data-priority="none"] .tf-check {
+  --tf-ring: var(--tf-ink-soft);
+}
+
+.tf-tm-priority[data-priority="highest"] { --tf-ring: var(--tf-p-highest); }
+.tf-tm-priority[data-priority="high"] { --tf-ring: var(--tf-p-high); }
+.tf-tm-priority[data-priority="medium"] { --tf-ring: var(--tf-p-medium); }
+.tf-tm-priority[data-priority="low"] { --tf-ring: var(--tf-p-low); }
+.tf-tm-priority[data-priority="lowest"] { --tf-ring: var(--tf-p-lowest); }
+.tf-tm-priority[data-priority="none"] { --tf-ring: var(--tf-ink-faint); }
+
+.tf-tm-priority-name {
+  font-size: var(--font-ui-small);
+  font-weight: 500;
+  color: var(--tf-ink);
+}
+
+.tf-tm-priority-name[data-priority="none"] {
+  font-weight: 400;
+  color: var(--tf-ink-soft);
+}
+
+/* Repeat */
+.tf-tm-repeat-line {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tf-task-modal .tf-tm-select {
+  height: 30px;
+}
+
+.tf-tm-repeat-custom {
+  flex: 1 1 200px;
+}
+
+/* Tags, contexts, projects: chips inside a box that reads as one field. */
+.tf-tm-chips-row.is-tags { --tf-tm-hue: var(--tf-hue-tag); }
+.tf-tm-chips-row.is-contexts { --tf-tm-hue: var(--tf-hue-context); }
+.tf-tm-chips-row.is-projects { --tf-tm-hue: var(--tf-hue-project); }
+
+.tf-tm-chipbox {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  min-height: 30px;
+  padding: 3px 4px;
+  border: var(--input-border-width, 1px) solid var(--background-modifier-border);
+  border-radius: var(--input-radius, 5px);
+  background: var(--background-modifier-form-field);
+  cursor: text;
+}
+
+.tf-tm-chipbox:focus-within {
+  border-color: var(--background-modifier-border-focus);
+  box-shadow: 0 0 0 2px var(--background-modifier-border-focus);
+}
+
+.tf-tm-chiplist {
+  display: contents;
+}
+
+.tf-tm-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  height: 22px;
+  padding: 0 2px 0 7px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--tf-tm-hue) 12%, transparent);
+  color: color-mix(in srgb, var(--tf-tm-hue) 60%, var(--tf-ink));
+  font-size: var(--font-ui-smaller);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.tf-tm-chip.is-locked {
+  padding-right: 6px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tf-tm-hue) 35%, transparent);
+}
+
+.tf-tm-chip-sigil {
+  opacity: 0.75;
+}
+
+/* The sigil sits against its word (#work, as in a note); the lock keeps a little air. */
+.tf-tm-chip-lock {
+  display: inline-flex;
+  margin-left: 2px;
+  --icon-size: 10px;
+  opacity: 0.7;
+}
+
+.tf-task-modal .tf-tm-chip-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border-radius: 4px;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+  opacity: 0.7;
+  --icon-size: 11px;
+  cursor: pointer;
+}
+
+.tf-task-modal .tf-tm-chip-remove:hover,
+.tf-task-modal .tf-tm-chip-remove:focus-visible {
+  opacity: 1;
+  background: color-mix(in srgb, var(--tf-tm-hue) 18%, transparent);
+}
+
+.tf-task-modal input.tf-tm-chip-input {
+  flex: 1 1 90px;
+  min-width: 90px;
+  height: 22px;
+  padding: 0 4px;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}
+
+.tf-task-modal input.tf-tm-chip-input:focus {
+  box-shadow: none;
+}
+
+.tf-tm-suggestion {
+  display: flex;
+  gap: 1px;
+}
+
+.tf-tm-suggestion-sigil {
+  color: var(--text-faint);
+}
+
+.tf-tm-suggestion-path {
+  font-size: var(--font-ui-smaller);
+  color: var(--text-muted);
+}
+
+/* ------------------------------------------------------------- where */
+
+.tf-tm-where {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--tf-rule);
+}
+
+.tf-tm-where-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.tf-tm-segment {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 8px;
+  background: var(--background-modifier-hover);
+}
+
+.tf-task-modal .tf-tm-segment-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 6px;
+  background: transparent;
+  box-shadow: none;
+  font-size: var(--font-ui-small);
+  color: var(--tf-ink-soft);
+  cursor: pointer;
+}
+
+.tf-task-modal .tf-tm-segment-option.is-selected {
+  background: var(--background-primary);
+  color: var(--tf-ink);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 0 0 1px var(--tf-rule);
+}
+
+.tf-tm-segment-icon {
+  display: inline-flex;
+  --icon-size: 14px;
+}
+
+.tf-tm-file {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.tf-tm-file-icon {
+  display: inline-flex;
+  --icon-size: 14px;
+  color: var(--tf-ink-faint);
+}
+
+.tf-tm-where-text {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: var(--font-ui-smaller);
+  color: var(--tf-ink-soft);
+}
+
+.tf-tm-where-text.is-problem {
+  color: var(--text-warning);
+}
+
+.tf-tm-where-icon {
+  display: inline-flex;
+  margin-top: 1px;
+  --icon-size: 13px;
+}
+
+.tf-tm-path {
+  font-family: var(--tf-mono);
+  color: var(--tf-ink);
+  word-break: break-all;
+}
+
+/* -------------------------------------------------------- messages */
+
+.tf-tm-error-box,
+.tf-tm-added {
+  display: none;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: var(--font-ui-small);
+}
+
+.tf-tm-error-box.is-shown {
+  display: flex;
+  flex-wrap: wrap;
+  background: color-mix(in srgb, var(--text-error) 10%, transparent);
+  color: var(--tf-ink);
+}
+
+.tf-tm-error-icon,
+.tf-tm-added-icon {
+  display: inline-flex;
+  margin-top: 2px;
+  --icon-size: 14px;
+}
+
+.tf-tm-error-icon {
+  color: var(--text-error);
+}
+
+.tf-tm-error-text {
+  flex: 1 1 200px;
+}
+
+.tf-task-modal .tf-tm-error-offer {
+  height: 26px;
+  font-size: var(--font-ui-smaller);
+}
+
+.tf-tm-added.is-shown {
+  display: flex;
+  background: color-mix(in srgb, var(--tf-mint) 12%, transparent);
+}
+
+.tf-tm-added-icon {
+  color: var(--tf-mint);
+}
+
+.tf-tm-failure {
+  padding: 24px 0 8px;
+}
+
+.tf-tm-failure button {
+  margin-top: 12px;
+}
+
+/* ------------------------------------------------------------- footer */
+
+.tf-tm-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.tf-tm-another {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--font-ui-small);
+  color: var(--tf-ink-soft);
+  cursor: pointer;
+}
+
+.tf-tm-keys {
+  margin-left: auto;
+  margin-right: 4px;
+  font-size: var(--font-ui-smaller);
+  color: var(--tf-ink-soft);
+  white-space: nowrap;
+}
+
+.tf-tm-keys kbd {
+  margin-left: 8px;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: var(--background-modifier-hover);
+  font-family: var(--font-interface);
+  font-size: 0.95em;
+}
+
+.tf-tm-footer-spacer {
+  margin-left: auto;
+}
+
+.tf-tm-footer > button:first-of-type:not(.tf-tm-link) {
+  margin-left: auto;
+}
+
+.tf-tm-keys + button {
+  margin-left: 0 !important;
+}
+
+.tf-task-modal .tf-tm-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: auto;
+  padding: 4px 6px;
+  font-size: var(--font-ui-small);
+  color: var(--tf-ink-soft);
+}
+
+.tf-task-modal .tf-tm-link .svg-icon {
+  color: var(--tf-mint);
+}
+
+.tf-task-modal button.is-busy {
+  opacity: 0.6;
+}
+
+.tf-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* The small window for one date, from Postpone. */
+.modal.tf-pick-date-modal {
+  width: min(420px, calc(100vw - 32px));
+}
+
+.tf-pick-date-modal .tf-tm-fields {
+  margin-top: 4px;
+}
+
+/* -------------------------------------------------------------- phones */
+
+.tf-task-modal.is-phone,
+.is-phone .modal.tf-task-modal {
+  width: 100%;
+  padding: 14px 16px calc(16px + var(--safe-area-inset-bottom, 0px));
+}
+
+.is-phone .tf-tm-status {
+  margin-right: 48px;
+  min-height: 36px;
+}
+
+.is-phone .tf-tm-row {
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 2px;
+  padding: 5px 0;
+}
+
+.is-phone .tf-tm-label {
+  min-height: 0;
+}
+
+.is-phone .tf-task-modal .tf-tm-input,
+.is-phone .tf-task-modal .tf-tm-select,
+.is-phone .tf-task-modal .tf-tm-priority,
+.is-phone .tf-task-modal .tf-tm-segment-option,
+.is-phone .tf-task-modal .tf-tm-icon-button,
+.is-phone .tf-tm-chipbox {
+  min-height: 40px;
+}
+
+.is-phone .tf-task-modal .tf-tm-icon-button {
+  min-width: 40px;
+  justify-content: center;
+}
+
+.is-phone .tf-tm-date .tf-tm-input {
+  padding-right: 42px;
+}
+
+.is-phone .tf-task-modal .tf-tm-date .tf-tm-clear {
+  right: 42px;
+  min-height: 36px;
+  min-width: 36px;
+}
+
+.is-phone .tf-task-modal .tf-tm-chip-remove {
+  width: 28px;
+  height: 28px;
+}
+
+.is-phone .tf-tm-chip {
+  height: 30px;
+}
+
+.is-phone .tf-tm-priority-body {
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+
+.is-phone .tf-tm-priorities {
+  display: flex;
+  flex: 1 1 100%;
+}
+
+.is-phone .tf-task-modal .tf-tm-priority {
+  flex: 1 1 0;
+  width: auto;
+}
+
+.is-phone .tf-tm-footer > button {
+  min-height: 40px;
+  flex: 1 1 0;
+}
+
+.is-phone .tf-tm-another {
+  flex: 1 1 100%;
+  min-height: 40px;
+}
+
+.is-phone .tf-tm-footer {
+  flex-wrap: wrap;
+}
+
+/* -------------------------------------------------------------- menus */
+
+.tf-menu-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 150px;
+}
+
+.tf-menu-status .tf-check {
+  margin: 0;
+}
+
+.tf-menu-status-name {
+  flex: 1;
+}
+
+.tf-menu-aside {
+  margin-left: auto;
+  padding-left: 16px;
+  font-family: var(--tf-mono);
+  font-size: 0.9em;
+  color: var(--text-muted);
+}
+
+.tf-postpone-menu .menu-item-title {
+  display: flex;
+  align-items: baseline;
+  min-width: 170px;
+}
+
+.tf-postpone-menu .tf-menu-aside {
+  font-family: var(--font-interface);
+}
+
+/* ------------------------------------------------------ sidebar adds */
+
+.tf-title-row.tf-has-add {
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.tf-title-row.tf-has-add .tf-title-count {
+  margin-left: auto;
+}
+
+.tf-view .tf-space-add {
+  flex: 0 0 auto;
+  padding: 4px;
+  border-radius: 7px;
+  color: var(--tf-mint);
+  --icon-size: 18px;
+}
+
+.tf-view .tf-space-add:hover {
+  background: color-mix(in srgb, var(--tf-mint) 12%, transparent);
+  color: var(--tf-mint);
+}
+
+.tf-view .tf-group-add {
+  order: 4;
+  padding: 2px;
+  margin: -2px -4px -2px 0;
+  border-radius: 5px;
+  color: var(--tf-ink-soft);
+  --icon-size: 14px;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.tf-group-header:hover .tf-group-add,
+.tf-group-header:focus-within .tf-group-add,
+.tf-group-header:focus-visible .tf-group-add {
+  opacity: 1;
+}
+
+.tf-group-header:has(.tf-group-add) .tf-group-chevron {
+  margin-left: auto;
+}
+
+.tf-section-with-add {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tf-view .tf-section-add {
+  margin-left: auto;
+  padding: 2px;
+  border-radius: 5px;
+  color: var(--tf-ink-soft);
+  --icon-size: 13px;
+  opacity: 0;
+}
+
+.tf-section-with-add:hover .tf-section-add,
+.tf-section-add:focus-visible {
+  opacity: 1;
+}
+
+.is-mobile .tf-view .tf-group-add,
+.is-mobile .tf-view .tf-section-add {
+  opacity: 1;
+  min-width: 40px;
+  min-height: 32px;
+}
+
+.is-mobile .tf-view .tf-space-add {
+  min-width: 40px;
+  min-height: 40px;
+  justify-content: center;
+}
+
+.tf-row-actions {
+  display: flex;
+  gap: 2px;
+}
+
+/* A task that was just added or saved: a soft mint wash that fades. */
+.tf-row-item.tf-just-changed > .tf-row {
+  animation: tf-just-changed 2.4s ease-out;
+}
+
+@keyframes tf-just-changed {
+  0%,
+  35% {
+    background-color: color-mix(in srgb, var(--tf-mint) 18%, transparent);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tf-row-item.tf-just-changed > .tf-row {
+    animation: none;
+    background-color: color-mix(in srgb, var(--tf-mint) 12%, transparent);
+  }
+}
+
+/* -------------------------------------------------------------- notices */
+
+.tf-notice-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.notice .tf-notice-button {
+  height: 26px;
+  padding: 0 10px;
+  font-size: var(--font-ui-smaller);
+}
+
+.is-mobile .notice .tf-notice-button {
+  min-height: 40px;
+  padding: 0 14px;
+}
+
+.notice .tf-notice-button.mod-undo {
+  color: var(--tf-mint);
+  font-weight: 600;
+}
+
+/* The hover postpone button looks like the row's Open in TaskForge button. */
+.tf-view .tf-row-postpone {
+  --icon-size: 14px;
+  padding: 4px;
+  border: none;
+  border-radius: 5px;
+  color: var(--tf-mint);
+  background-color: var(--tf-bg);
+  box-shadow: inset 0 0 0 100px var(--tf-hover);
+}
+
+.tf-view .tf-row-postpone:hover {
+  box-shadow: inset 0 0 0 100px var(--background-modifier-active-hover);
+}
+
+.tf-view .tf-row-postpone:focus-visible {
+  outline: 2px solid var(--tf-mint);
+  outline-offset: -2px;
+}
+
+/* ------------------------------------------------------------ calendar */
+
+/*
+ * The month calendar a date field's button opens (calendar.ts): weeks start
+ * on TaskForge's first day of the week. Laid out as the app's date picker:
+ * the month and its arrows, the weekday names, six weeks, the next and last
+ * months' days faint; today ringed in the accent, the picked day filled.
+ */
+.tf-cal-popover {
+  --tf-ink: var(--text-normal);
+  --tf-ink-soft: var(--text-muted);
+  --tf-ink-faint: var(--text-faint);
+  --tf-hover: var(--background-modifier-hover);
+  --tf-cal-day: 32px;
+  position: fixed;
+  top: var(--tf-cal-top, 0);
+  left: var(--tf-cal-left, 0);
+  z-index: var(--layer-menu);
+  width: calc(var(--tf-cal-day) * 7 + 30px);
+  max-width: calc(100vw - 16px);
+  padding: 8px 10px 10px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 10px;
+  background: var(--background-primary);
+  box-shadow: var(--shadow-s);
+  color: var(--tf-ink);
+  font-size: var(--font-ui-small);
+  animation: tf-cal-in 120ms ease-out;
+}
+
+@keyframes tf-cal-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+
+.tf-cal-head {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0 0 4px;
+}
+
+.tf-cal-title {
+  flex: 1;
+  min-width: 0;
+  padding-left: 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.tf-cal-popover button.tf-cal-today {
+  height: 26px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--tf-ink-soft);
+  font-size: var(--font-ui-smaller);
+  cursor: pointer;
+}
+
+.tf-cal-popover button.tf-cal-today:hover {
+  background: var(--tf-hover);
+  color: var(--tf-ink);
+}
+
+.tf-cal-popover .tf-cal-nav {
+  padding: 4px;
+  --icon-size: 16px;
+}
+
+.tf-cal-weekdays,
+.tf-cal-week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  justify-items: center;
+}
+
+.tf-cal-weekday {
+  width: 100%;
+  height: 24px;
+  overflow: hidden;
+  font-size: 11px;
+  line-height: 24px;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--tf-ink-faint);
+}
+
+.tf-cal-popover button.tf-cal-day {
+  width: var(--tf-cal-day);
+  height: var(--tf-cal-day);
+  margin: 1px 0;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: none;
+  color: var(--tf-ink);
+  font-size: var(--font-ui-small);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.tf-cal-popover button.tf-cal-day:hover {
+  background: var(--tf-hover);
+}
+
+.tf-cal-popover button.tf-cal-day.is-outside {
+  color: var(--tf-ink-faint);
+}
+
+.tf-cal-popover button.tf-cal-day.is-today {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tf-mint) 70%, transparent);
+  color: var(--tf-mint);
+  font-weight: 600;
+}
+
+.tf-cal-popover button.tf-cal-day.is-selected {
+  background: var(--tf-mint);
+  box-shadow: none;
+  color: var(--background-primary);
+  font-weight: 600;
+}
+
+.tf-cal-popover button:focus-visible {
+  outline: 2px solid var(--tf-mint);
+  outline-offset: 1px;
+  box-shadow: none;
+}
+
+.tf-cal-popover button.tf-cal-day.is-selected:focus-visible {
+  outline-offset: 2px;
+}
+
+.is-phone .tf-cal-popover {
+  --tf-cal-day: 40px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tf-cal-popover {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .tf-cal-popover button.tf-cal-day.is-selected {
+    outline: 2px solid Highlight;
+  }
+  .tf-cal-popover button.tf-cal-day.is-today {
+    text-decoration: underline;
+  }
+}
+
+/* 40-finding.css */
+/*
+ * Finding tasks: This note in the sidebar, Find a task, task link cards,
+ * suggestions on task lines, and the welcome (drawn in 41-welcome.css).
+ * Outside the sidebar these pieces sit in notes and modals, so they set the
+ * sidebar's colour names for themselves.
+ */
+
+.tf-card,
+.tf-find,
+.tf-suggest-item,
+.tf-welcome {
+  --tf-ink: var(--text-normal);
+  --tf-ink-soft: var(--text-muted);
+  --tf-ink-faint: var(--text-faint);
+  --tf-rule: var(--background-modifier-border);
+  --tf-hover: var(--background-modifier-hover);
+  --tf-overdue: var(--color-red);
+  --tf-overdue-text: color-mix(in srgb, var(--color-red) 75%, var(--tf-ink));
+  --tf-mono: var(--font-monospace);
+}
+
+/* ------------------------------------------------------------ This note */
+
+.tf-this-note {
+  margin-bottom: 4px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--tf-rule);
+}
+
+.tf-this-note .tf-group {
+  margin-top: 4px;
+}
+
+.tf-this-note-header {
+  gap: 6px;
+}
+
+.tf-this-note-icon {
+  display: inline-flex;
+  --icon-size: 14px;
+  color: var(--tf-mint);
+}
+
+.tf-this-note-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 400;
+  color: var(--tf-ink-soft);
+}
+
+.tf-this-note-name::before {
+  content: "·";
+  margin-right: 6px;
+  color: var(--tf-ink-faint);
+}
+
+.tf-this-note .tf-group-count {
+  flex: 0 0 auto;
+}
+
+/* ---------------------------------------------------------- Find a task */
+
+.tf-find .prompt-input-container {
+  display: flex;
+  align-items: center;
+}
+
+.tf-find .tf-find-done {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  margin-right: 8px;
+  color: var(--tf-ink-soft);
+}
+
+/* Obsidian's clear button sits at the input's right edge: move it clear of the done switch. */
+.tf-find .prompt-input-container {
+  position: relative;
+}
+
+.tf-find .prompt-input-container .search-input-clear-button {
+  right: 48px;
+}
+
+.tf-find .tf-find-done.is-active {
+  color: var(--tf-mint);
+  background: color-mix(in srgb, var(--tf-mint) 12%, transparent);
+}
+
+.tf-find .suggestion-item.tf-find-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 12px;
+  /*
+   * The list is drawn again on every key, up to 80 rows of which about ten
+   * are in view: the rest are laid out only once they're scrolled to.
+   */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 60px;
+}
+
+.tf-find-check {
+  margin-top: 2px;
+}
+
+.tf-find-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.tf-find-title {
+  font-weight: 500;
+  color: var(--tf-ink);
+  overflow-wrap: anywhere;
+}
+
+.tf-find-title .suggestion-highlight {
+  color: var(--text-accent);
+}
+
+.tf-find-item.is-closed .tf-find-title {
+  text-decoration: line-through;
+  text-decoration-color: var(--tf-ink-faint);
+  color: var(--tf-ink-soft);
+}
+
+.tf-find-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.tf-find-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  max-width: 18em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11.5px;
+  color: var(--tf-ink-soft);
+  --icon-size: 12px;
+}
+
+.tf-find-note-icon {
+  display: inline-flex;
+  color: var(--tf-hue-note);
+}
+
+/* ------------------------------------------------------ Task link cards */
+
+.tf-card {
+  --tf-card-edge: color-mix(in srgb, var(--tf-ink) 14%, transparent);
+  font-size: var(--font-text-size);
+  line-height: var(--line-height-normal);
+}
+
+/* In running text: a chip that sits on the line like a link. */
+.tf-card.is-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  padding: 0 6px 0 4px;
+  border: 1px solid var(--tf-card-edge);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--tf-ink) 4%, transparent);
+  vertical-align: -2px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.tf-card.is-chip .tf-check,
+.tf-card.is-chip .tf-check svg {
+  width: 13px;
+  height: 13px;
+}
+
+.tf-card.is-chip .tf-check {
+  margin: 0;
+  align-self: center;
+}
+
+.tf-card.is-chip .tf-card-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tf-card.is-chip .tf-card-meta .tf-chip {
+  height: 17px;
+  padding: 0 4px;
+  font-size: 11px;
+}
+
+/* Alone on its line: a fuller card. */
+.tf-card.is-line {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  width: min(100%, 36rem);
+  min-height: 40px;
+  padding: 6px 6px 6px 10px;
+  border: 1px solid var(--tf-card-edge);
+  border-radius: 8px;
+  background: var(--background-primary-alt);
+  vertical-align: middle;
+  box-sizing: border-box;
+}
+
+.tf-card.is-line:hover {
+  border-color: color-mix(in srgb, var(--tf-ink) 24%, transparent);
+}
+
+.tf-card.is-line .tf-check {
+  margin: 0;
+}
+
+.tf-card-title {
+  min-width: 0;
+  color: var(--tf-ink);
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.tf-card.is-line .tf-card-title {
+  flex: 1 1 12em;
+  overflow-wrap: anywhere;
+}
+
+.tf-card-title:hover {
+  color: var(--link-color-hover, var(--text-accent-hover));
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 2px;
+}
+
+.tf-card-title:focus-visible,
+.tf-card .tf-check:focus-visible,
+.tf-card-more:focus-visible {
+  outline: 2px solid var(--tf-mint);
+  outline-offset: 1px;
+  border-radius: 4px;
+}
+
+.tf-card.is-closed .tf-card-title {
+  color: var(--tf-ink-soft);
+  text-decoration: line-through;
+  text-decoration-color: var(--tf-ink-faint);
+}
+
+.tf-card.is-closed .tf-card-meta .tf-chip {
+  color: var(--tf-ink-soft);
+}
+
+.tf-card.is-closed .tf-card-meta .tf-chip-icon {
+  opacity: var(--tf-closed-opacity);
+}
+
+.tf-card-meta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.tf-card .tf-chip {
+  vertical-align: middle;
+}
+
+.tf-chip-priority.is-highest { --tf-chip-hue: var(--tf-p-highest); }
+.tf-chip-priority.is-high { --tf-chip-hue: var(--tf-p-high); }
+.tf-chip-priority.is-low { --tf-chip-hue: var(--tf-p-low); }
+.tf-chip-priority.is-lowest { --tf-chip-hue: var(--tf-p-lowest); }
+
+.tf-chip-priority::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--tf-chip-hue);
+}
+
+.tf-card-more {
+  flex: 0 0 auto;
+  margin-left: auto;
+  --icon-size: 16px;
+  color: var(--tf-ink-soft);
+}
+
+.tf-card:hover .tf-card-more {
+  color: var(--tf-ink-soft);
+}
+
+/* Live Preview puts the card in the line; keep the line's own height. */
+.markdown-source-view.mod-cm6 .cm-line .tf-card.is-line {
+  margin: 2px 0;
+  /* The list bullet's space shares the line: leave room so the card stays beside it. */
+  width: min(calc(100% - 1em), 36rem);
+}
+
+/* ------------------------------------------------------ Suggestions */
+
+.suggestion-item.tf-suggest-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tf-suggest-icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  --icon-size: 15px;
+  color: var(--tf-ink-soft);
+}
+
+.tf-suggest-icon[class*="tf-priority-"] {
+  color: var(--tf-ring);
+}
+
+.tf-suggest-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.tf-suggest-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tf-suggest-detail {
+  flex: 0 0 auto;
+  font-size: var(--font-ui-smaller);
+  color: var(--tf-ink-soft);
+}
+
+.tf-suggest-token {
+  flex: 0 0 auto;
+  font-family: var(--tf-mono);
+  font-size: var(--font-ui-smaller);
+  color: var(--tf-ink-soft);
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--tf-ink) 6%, transparent);
+}
+
+.tf-suggest-more {
+  display: inline-flex;
+  --icon-size: 14px;
+  color: var(--tf-ink-soft, var(--text-muted));
+}
+
+/* ------------------------------------------------------------ Phones */
+
+.is-phone .tf-card.is-chip .tf-check,
+.is-phone .tf-card.is-chip .tf-check svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Bigger hit areas for a finger, without making the card bigger. */
+.is-phone .tf-card .tf-check.is-actionable,
+.is-phone .tf-find .tf-check.is-actionable {
+  position: relative;
+}
+
+.is-phone .tf-card .tf-check.is-actionable::after,
+.is-phone .tf-find .tf-check.is-actionable::after {
+  content: "";
+  position: absolute;
+  inset: -12px;
+}
+
+.is-phone .tf-card.is-line {
+  min-height: 44px;
+}
+
+.is-phone .tf-card-more {
+  min-width: 40px;
+  min-height: 40px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tf-card,
+  .tf-card * {
+    transition: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .tf-card.is-chip,
+  .tf-card.is-line {
+    border-color: CanvasText;
+  }
+}
+
+.is-phone .tf-find .tf-find-done {
+  width: 40px;
+  height: 40px;
+}
+
+.is-phone .tf-find .prompt-input-container .search-input-clear-button {
+  right: 56px;
+}
+
+/* 40-layouts.css */
+/*
+ * Layouts: the main view (spaces in a full tab), sections in their real
+ * layouts (list, grouped, board, agenda, notes), and the sidebar's and
+ * embed's use of them. Linear-style boards: no column fill, a 36px header
+ * with glyph, title and count, cards on the raised surface with a 2px stripe
+ * for status and priority.
+ */
+
+.workspace-leaf-content[data-type="taskforge-main"] .view-content.tf-main-content {
+  padding: 0;
+  overflow: hidden;
+}
+
+.tf-view.tf-main {
+  flex-direction: row;
+  --tf-pad: 28px;
+  --tf-list-width: 820px;
+}
+
+.tf-view.tf-main.is-narrow {
+  flex-direction: column;
+  --tf-pad: 12px;
+}
+
+/* ----------------------------------------------------------- the rail */
+
+.tf-rail {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  width: 220px;
+  min-height: 0;
+  border-right: 1px solid var(--tf-rule);
+  background: var(--background-secondary);
+}
+
+.tf-rail-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 18px 16px 10px;
+  color: var(--tf-ink-soft);
+}
+
+.tf-rail-mark {
+  display: inline-flex;
+  color: var(--tf-mint);
+}
+
+.tf-rail-mark svg {
+  width: 16px;
+  height: 16px;
+}
+
+.tf-rail-name {
+  font-family: var(--tf-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tf-rail-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 2px 8px 16px;
+}
+
+.tf-view button.tf-rail-item,
+.tf-view button.tf-switcher-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 32px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--tf-ink-soft);
+  font-size: var(--font-ui-small);
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.tf-view button.tf-rail-item + .tf-rail-item {
+  margin-top: 1px;
+}
+
+.tf-view button.tf-rail-item:hover,
+.tf-view button.tf-switcher-item:hover {
+  background: var(--tf-hover);
+  color: var(--tf-ink);
+}
+
+/* The selected space: a tint of its own colour, no brackets on desktop. */
+.tf-view button.tf-rail-item.is-active,
+.tf-view button.tf-switcher-item.is-active {
+  background: color-mix(in srgb, var(--tf-space-color, var(--tf-mint)) var(--tf-select-mix), transparent);
+  color: var(--tf-ink);
+  font-weight: 600;
+}
+
+.tf-rail-item .tf-space-name,
+.tf-switcher-item .tf-space-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tf-switcher-item .tf-space-name {
+  flex: none;
+}
+
+.tf-view button.tf-rail-item:focus-visible,
+.tf-view button.tf-switcher-item:focus-visible {
+  outline: 2px solid var(--tf-mint);
+  outline-offset: -2px;
+  box-shadow: none;
+}
+
+/* ---------------------------------------------- the phone's switcher */
+
+.tf-switcher {
+  flex: none;
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 8px var(--tf-pad) 6px;
+  border-bottom: 1px solid var(--tf-rule);
+  scroll-snap-type: x proximity;
+}
+
+.tf-switcher::-webkit-scrollbar {
+  display: none;
+}
+
+.tf-view button.tf-switcher-item {
+  flex: none;
+  width: auto;
+  gap: 6px;
+  scroll-snap-align: center;
+  text-transform: uppercase;
+  font-family: var(--tf-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+/* ------------------------------------------------------- pane, header */
+
+.tf-main-pane {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* A space of lists: the header and filter end where the rows do. */
+.tf-main-pane.has-only-lists > .tf-main-header,
+.tf-main-pane.has-only-lists > .tf-filter.is-main {
+  max-width: calc(var(--tf-list-width) + 2 * var(--tf-pad));
+}
+
+.tf-main-header {
+  flex: none;
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 22px var(--tf-pad) 10px;
+}
+
+.is-narrow .tf-main-header {
+  padding-top: 10px;
+}
+
+.tf-main-header .tf-title-block {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+}
+
+.tf-main-header .tf-title-row {
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+.tf-view.tf-main h2.tf-title {
+  font-size: 24px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.is-narrow h2.tf-title {
+  font-size: 20px;
+}
+
+.tf-title-bracket {
+  font-family: var(--tf-mono);
+  font-weight: 400;
+  color: var(--tf-space-color, var(--tf-mint));
+}
+
+.tf-title-bracket:first-child {
+  margin-right: 0.2em;
+}
+
+.tf-title-bracket:last-child {
+  margin-left: 0.2em;
+}
+
+.tf-main-actions {
+  flex: none;
+  display: flex;
+  gap: 2px;
+}
+
+.tf-main-action .svg-icon {
+  color: var(--tf-ink-soft);
+}
+
+.tf-main-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 var(--tf-pad) 40px;
+}
+
+/* The space above the first heading is a block rather than padding: sticky
+   headings stop at the padding edge, and rows would show through above them. */
+.tf-main-body::before {
+  content: "";
+  display: block;
+  flex: none;
+  height: 4px;
+}
+
+.tf-main-message {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ------------------------------------------------------------ sections */
+
+.tf-msection {
+  --tf-list-width: 820px;
+}
+
+.tf-msection:not(.is-board) {
+  max-width: var(--tf-list-width);
+}
+
+/* A space that mixes lists with a board runs to the edge like the board,
+   so its lists don't stop short beside it. */
+.tf-main-pane:not(.has-only-lists) .tf-msection:not(.is-board) {
+  max-width: none;
+}
+
+.tf-embed .tf-msection:not(.is-board),
+.tf-sidebar-sections .tf-msection:not(.is-board) {
+  max-width: none;
+}
+
+.tf-msection + .tf-msection {
+  margin-top: 22px;
+}
+
+.tf-msection-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 0 4px;
+  background: var(--tf-bg);
+  border-bottom: 1px solid var(--tf-rule);
+}
+
+.tf-view button.tf-msection-toggle {
+  flex: 1;
+  justify-content: flex-start;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 6px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--tf-ink-soft);
+  cursor: pointer;
+}
+
+.tf-view button.tf-msection-toggle:hover {
+  background: var(--tf-hover);
+  color: var(--tf-ink);
+}
+
+.tf-view button.tf-msection-toggle:focus-visible {
+  outline: 2px solid var(--tf-mint);
+  outline-offset: -2px;
+  box-shadow: none;
+}
+
+.tf-msection-chevron {
+  display: inline-flex;
+  --icon-size: 14px;
+  transition: transform 200ms ease;
+}
+
+.tf-msection-header.is-folded .tf-msection-chevron {
+  transform: rotate(-90deg);
+}
+
+.tf-msection-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--tf-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tf-ink);
+}
+
+.tf-msection-count {
+  font-family: var(--tf-mono);
+  font-size: 11px;
+  color: var(--tf-ink-soft);
+}
+
+.tf-msection-actions {
+  flex: none;
+  display: flex;
+  gap: 2px;
+}
+
+.tf-msection-action .svg-icon,
+.tf-column-add .svg-icon {
+  color: var(--tf-ink-soft);
+  --icon-size: 15px;
+}
+
+.tf-msection-body > .tf-group.is-first {
+  margin-top: 6px;
+}
+
+.tf-msection-quiet {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 8px;
+}
+
+.tf-msection-quiet-title {
+  font-size: var(--font-ui-small);
+  color: var(--tf-ink-soft);
+}
+
+.tf-msection-quiet-hint {
+  max-width: 34em;
+  font-size: var(--font-ui-smaller);
+  line-height: 1.5;
+  color: var(--tf-ink-soft);
+}
+
+/* A single section stands alone, with no header; its quiet state centres. */
+.tf-main-body > .tf-msection:only-child > .tf-msection-body > .tf-msection-quiet {
+  align-items: center;
+  padding: 56px 24px;
+  text-align: center;
+  max-width: none;
+}
+
+:where(.tf-group-mark) {
+  --tf-ring: var(--tf-ink-soft);
+}
+
+.tf-group-mark {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  --icon-size: 13px;
+  color: var(--tf-ink-soft);
+}
+
+.tf-group-mark .tf-glyph {
+  width: 13px;
+  height: 13px;
+}
+
+.tf-column.has-stripe .tf-group-mark {
+  --tf-ring: var(--tf-stripe);
+}
+
+.tf-view button.tf-more {
+  display: flex;
+  align-items: center;
+  margin: 2px 0 0 32px;
+  height: 28px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  box-shadow: none;
+  font-family: var(--tf-mono);
+  font-size: 11px;
+  color: var(--tf-ink-soft);
+  cursor: pointer;
+}
+
+.tf-view button.tf-more:hover {
+  background: var(--tf-hover);
+  color: var(--tf-ink);
+}
+
+.tf-view button.tf-more:focus-visible {
+  outline: 2px solid var(--tf-mint);
+  outline-offset: -2px;
+  box-shadow: none;
+}
+
+/* --------------------------------------------------------------- board */
+
+.tf-board {
+  --tf-column-width: 300px;
+  display: flex;
+  /* Columns share the board's height and each scrolls on its own, so the
+     column headers stay put above their cards and nothing can scroll
+     through the space above them. */
+  align-items: stretch;
+  gap: 12px;
+  overflow: auto;
+  max-height: min(72vh, 720px);
+  padding: 8px 2px 12px;
+  overscroll-behavior-x: contain;
+}
+
+/* Columns past an edge: the board fades out at that edge, so it's clear
+   there's more to scroll to. The fade is a mask, so it fades into whatever
+   the board sits on in any theme (a tab, the sidebar, a note), takes nothing
+   from the pointer (cards under it still open, drag and take drops), and
+   covers the sticky column headers with their cards. It thins out over the
+   last stretch of a scroll, as --tf-more-start and --tf-more-end
+   (scrollFade.ts) run down to 0, instead of switching off at the end. */
+.tf-board {
+  --tf-board-fade: 48px;
+}
+
+.tf-board.has-more-start,
+.tf-board.has-more-end {
+  --tf-fade-a: min(var(--tf-board-fade), var(--tf-more-start, 0px));
+  --tf-fade-b: min(var(--tf-board-fade), var(--tf-more-end, 0px));
+  /* An eased ramp (0, 16%, 50%, 84%, 100%) rather than a straight one, so
+     the fade has no visible start line. */
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    rgb(0 0 0 / 0.16) calc(var(--tf-fade-a) * 0.25),
+    rgb(0 0 0 / 0.5) calc(var(--tf-fade-a) * 0.5),
+    rgb(0 0 0 / 0.84) calc(var(--tf-fade-a) * 0.75),
+    #000 var(--tf-fade-a),
+    #000 calc(100% - var(--tf-fade-b)),
+    rgb(0 0 0 / 0.84) calc(100% - var(--tf-fade-b) * 0.75),
+    rgb(0 0 0 / 0.5) calc(100% - var(--tf-fade-b) * 0.5),
+    rgb(0 0 0 / 0.16) calc(100% - var(--tf-fade-b) * 0.25),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    rgb(0 0 0 / 0.16) calc(var(--tf-fade-a) * 0.25),
+    rgb(0 0 0 / 0.5) calc(var(--tf-fade-a) * 0.5),
+    rgb(0 0 0 / 0.84) calc(var(--tf-fade-a) * 0.75),
+    #000 var(--tf-fade-a),
+    #000 calc(100% - var(--tf-fade-b)),
+    rgb(0 0 0 / 0.84) calc(100% - var(--tf-fade-b) * 0.75),
+    rgb(0 0 0 / 0.5) calc(100% - var(--tf-fade-b) * 0.5),
+    rgb(0 0 0 / 0.16) calc(100% - var(--tf-fade-b) * 0.25),
+    transparent 100%
+  );
+}
+
+.tf-column {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  width: var(--tf-column-width);
+  min-height: 0;
+}
+
+.tf-column.is-folded {
+  width: 44px;
+}
+
+.tf-column-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 36px;
+  background: var(--tf-bg);
+}
+
+.tf-view button.tf-column-toggle {
+  flex: 1;
+  justify-content: flex-start;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--tf-ink);
+  font-size: var(--font-ui-small);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tf-view button.tf-column-toggle:hover {
+  background: var(--tf-hover);
+}
+
+.tf-view button.tf-column-toggle:focus-visible {
+  outline: 2px solid var(--tf-mint);
+  outline-offset: -2px;
+  box-shadow: none;
+}
+
+.tf-column-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tf-column-count {
+  flex: none;
+  min-width: 20px;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--tf-ink) 7%, transparent);
+  font-family: var(--tf-mono);
+  font-size: 10.5px;
+  font-weight: 400;
+  line-height: 18px;
+  text-align: center;
+  color: var(--tf-ink-soft);
+}
+
+.tf-column-add {
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.tf-column:hover .tf-column-add,
+.tf-column-add:focus-visible,
+.is-phone .tf-column-add {
+  opacity: 1;
+}
+
+/* A folded column stands on its side: glyph, count, then the title. */
+.tf-column.is-folded .tf-column-header {
+  height: auto;
+}
+
+.tf-column.is-folded .tf-column-toggle {
+  flex-direction: column;
+  height: auto;
+  padding: 10px 0;
+  gap: 8px;
+}
+
+.tf-column.is-folded .tf-column-title {
+  writing-mode: vertical-rl;
+  max-height: 220px;
+}
+
+.tf-column-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  padding: 4px 2px 6px 0;
+}
+
+/* The space between cards is part of each card, so a column measures true
+   as cards are drawn and dropped while it scrolls. */
+.tf-cards {
+  display: flex;
+  flex-direction: column;
+}
+
+.tf-cards > .tf-card {
+  flex: none;
+  padding-bottom: 6px;
+}
+
+.tf-card > .tf-row {
+  padding: 9px 10px;
+  border: 1px solid var(--tf-rule);
+  border-radius: 8px;
+  background: var(--background-primary-alt, var(--background-secondary));
+}
+
+.theme-dark .tf-card > .tf-row {
+  background: var(--background-secondary);
+}
+
+.tf-card > .tf-row:hover {
+  background: color-mix(in srgb, var(--tf-ink) 4%, var(--background-primary-alt, var(--background-secondary)));
+  border-color: color-mix(in srgb, var(--tf-ink) 18%, transparent);
+}
+
+.tf-card > .tf-row.is-subtask {
+  padding-left: 10px;
+}
+
+.tf-column-empty {
+  padding: 18px 8px;
+  border: 1px dashed var(--tf-rule);
+  border-radius: 8px;
+  font-size: var(--font-ui-smaller);
+  text-align: center;
+  color: var(--tf-ink-soft);
+}
+
+/* Moving a card to another column. While it's in flight, the columns that
+   won't take it step back; the one under the pointer that will lights up
+   with a tint and a ring drawn over it, so nothing in it moves. */
+.tf-card.is-dragging {
+  opacity: 0.4;
+}
+
+.tf-column {
+  position: relative;
+  transition: opacity 150ms ease;
+}
+
+.tf-column::after {
+  content: "";
+  position: absolute;
+  inset: -2px -2px 0;
+  z-index: 2;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--tf-mint) var(--tf-drop-mix, 8%), transparent);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--tf-mint) 75%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms ease;
+}
+
+.tf-column.is-drop-target::after {
+  opacity: 1;
+}
+
+.tf-column.is-drop-target .tf-column-empty {
+  border-color: color-mix(in srgb, var(--tf-mint) 60%, transparent);
+  color: var(--tf-mint);
+}
+
+.tf-board.is-card-in-flight .tf-column.no-drop,
+.tf-column.is-drop-refused {
+  opacity: 0.42;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tf-column,
+  .tf-column::after {
+    transition: none;
+  }
+}
+
+/* One board as the whole space: it fills the pane, and each column scrolls. */
+.tf-main-body.is-fill {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding-bottom: 0;
+}
+
+.tf-msection.is-fill,
+.tf-msection.is-fill > .tf-msection-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.tf-msection.is-fill .tf-board {
+  flex: 1;
+  max-height: none;
+  align-items: stretch;
+  padding-bottom: 16px;
+}
+
+
+/* Phones and narrow panes: columns snap one at a time. */
+.is-narrow .tf-board {
+  --tf-column-width: min(84vw, 300px);
+  --tf-board-fade: 32px;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 var(--tf-pad);
+}
+
+.is-narrow .tf-column {
+  scroll-snap-align: start;
+}
+
+/* --------------------------------------------------------- notes, agenda */
+
+.tf-note-row {
+  align-items: center;
+}
+
+/* An event's time and dot sit on its title's first line, as a task's
+   checkbox does. */
+.tf-event-row {
+  --tf-event-line: calc(var(--font-ui-small) * 1.35);
+}
+
+.tf-note-icon {
+  display: inline-flex;
+  flex: none;
+  --icon-size: 15px;
+  color: var(--tf-ink-soft);
+}
+
+.tf-note-when {
+  flex: none;
+  font-family: var(--tf-mono);
+  font-size: 11px;
+  color: var(--tf-ink-soft);
+}
+
+.tf-notes .tf-row-meta,
+.tf-event-row .tf-row-meta {
+  margin-top: 3px;
+}
+
+.tf-chip-folder {
+  max-width: 24em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tf-chip-open {
+  --tf-chip-hue: var(--tf-mint);
+  color: var(--tf-mint);
+}
+
+.tf-agenda-header {
+  cursor: default;
+}
+
+.tf-agenda-header.is-quiet .tf-group-title {
+  color: var(--tf-ink-soft);
+}
+
+.tf-event-time {
+  flex: none;
+  width: 52px;
+  font-family: var(--tf-mono);
+  font-size: 11px;
+  line-height: var(--tf-event-line);
+  color: var(--tf-ink-soft);
+}
+
+.tf-event-dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin: calc((var(--tf-event-line) - 7px) / 2) 3px 0;
+  border-radius: 50%;
+  background: var(--tf-space-color, var(--tf-mint));
+}
+
+/* A past event: its words in the muted colour, its marks faded. */
+.tf-event-row.is-past .tf-row-title {
+  color: var(--tf-ink-soft);
+}
+
+.tf-event-row.is-past .tf-event-dot,
+.tf-event-row.is-past .tf-chip-icon {
+  opacity: var(--tf-closed-opacity);
+}
+
+/* ------------------------------------------------- a section we can't show */
+
+.tf-calm {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 8px 0;
+  padding: 14px 16px;
+  border: 1px solid var(--tf-rule);
+  border-radius: 8px;
+}
+
+.tf-calm-mark {
+  display: inline-flex;
+  flex: none;
+  color: var(--tf-mint);
+}
+
+.tf-calm-mark svg {
+  width: 20px;
+  height: 20px;
+}
+
+.tf-calm-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.tf-calm-title {
+  font-size: var(--font-ui-small);
+  font-weight: 600;
+}
+
+.tf-calm-hint {
+  font-size: var(--font-ui-smaller);
+  color: var(--tf-ink-soft);
+}
+
+.tf-view button.tf-calm-action {
+  flex: none;
+}
+
+/* -------------------------------------------- the sidebar's own additions */
+
+.tf-sidebar-sections {
+  padding-top: 2px;
+}
+
+.tf-sidebar-sections .tf-msection + .tf-msection {
+  margin-top: 14px;
+}
+
+.tf-sidebar-sections .tf-msection-header {
+  padding-top: 4px;
+}
+
+.tf-sidebar-sections .tf-more,
+.tf-body > button.tf-more,
+.tf-embed-body > button.tf-more {
+  margin-left: 28px;
+}
+
+
+/* -------------------------------------------------------------- phones */
+
+.is-phone .tf-view button.tf-rail-item,
+.is-phone .tf-view button.tf-switcher-item,
+.is-phone .tf-view button.tf-msection-toggle,
+.is-phone .tf-view button.tf-column-toggle,
+.is-phone .tf-view button.tf-more,
+.is-phone .tf-main-action,
+.is-phone .tf-msection-action,
+.is-phone .tf-column-add {
+  min-height: 40px;
+  min-width: 40px;
+}
+
+.is-phone .tf-column-header {
+  height: 44px;
+}
+
+.is-phone .tf-msection-title,
+.is-phone .tf-view button.tf-switcher-item {
+  font-size: 12px;
+}
+
+/* ------------------------------------------------------- accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .tf-board,
+  .tf-switcher {
+    scroll-snap-type: none;
+    scroll-behavior: auto;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .tf-card > .tf-row {
+    border-color: var(--text-muted);
+  }
+}
+
+@media (forced-colors: active) {
+  .tf-view button.tf-rail-item.is-active,
+  .tf-view button.tf-switcher-item.is-active {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+  .tf-card > .tf-row {
+    border: 1px solid CanvasText;
+  }
+  .tf-event-dot {
+    background: CanvasText;
+  }
+}
+
+/* Room under the last row for the phone's floating navigation bar. */
+.is-phone .tf-main-body,
+.is-phone .tf-msection.is-fill .tf-column-body {
+  padding-bottom: 96px;
+}
+
+/* The sidebar's button that opens the space in a tab, beside its count. */
+.tf-title-row .tf-title-count:has(+ .tf-open-main) {
+  margin-left: auto;
+}
+
+.tf-view button.tf-open-main {
+  align-self: center;
+  flex: none;
+  padding: 4px;
+  --icon-size: 15px;
+  color: var(--tf-ink-soft);
+}
+
+.tf-view button.tf-open-main:focus-visible {
+  outline: 2px solid var(--tf-mint);
+  outline-offset: -2px;
+  box-shadow: none;
+}
+
+/* A board section's header moves with its board: the board is a block of its
+   own height, and a header that stuck over it would hide the column headers
+   while cards showed beneath. */
+.tf-msection.is-board > .tf-msection-header {
+  position: relative;
+}
+
+/* Group headings stick just under their section's own sticky header. */
+.tf-msection {
+  --tf-msection-head: 41px;
+}
+
+.is-phone .tf-msection {
+  --tf-msection-head: 51px;
+}
+
+.tf-msection-header + .tf-msection-body .tf-group-header {
+  top: var(--tf-msection-head);
+}
+
+/* An embedded board: columns inside the card, which scroll sideways. */
+.tf-embed-body.tf-embed-boards {
+  padding: 4px 10px 10px;
+}
+
+.tf-embed-boards .tf-board {
+  --tf-column-width: 260px;
+  --tf-board-fade: 40px;
+  max-height: 520px;
+  padding-top: 4px;
+}
+
+.tf-embed-boards .tf-msection-header {
+  position: static;
+}
+
+.tf-embed-boards .tf-msection + .tf-msection {
+  margin-top: 14px;
+}
+
+/* 40-properties.css */
+/*
+ * Custom properties: the chips a row or card shows for them, and the marks
+ * on a board's property columns. An option's colour rides the glyph only
+ * (as in the app); the label stays ink, so colour never carries the meaning
+ * alone. Glyph colours are TaskForge's option palette, darkened on light and
+ * lightened on dark to at least 3:1 against Obsidian's surfaces.
+ */
+
+body.theme-light {
+  --tf-opt-grey: #656971;
+  --tf-opt-orange: #a76530;
+  --tf-opt-amber: #907e2d;
+  --tf-opt-green: #568353;
+  --tf-opt-teal: #498983;
+  --tf-opt-blue: #3a709c;
+  --tf-opt-indigo: #37459f;
+  --tf-opt-purple: #6436a0;
+  --tf-opt-pink: #9e396b;
+  --tf-opt-rose: #91454e;
+}
+
+body.theme-dark {
+  --tf-opt-grey: #c1c5cd;
+  --tf-opt-orange: #e9c3a5;
+  --tf-opt-amber: #e7dca7;
+  --tf-opt-green: #b9d6b7;
+  --tf-opt-teal: #b3dbd7;
+  --tf-opt-blue: #aacae3;
+  --tf-opt-indigo: #a9b1e5;
+  --tf-opt-purple: #c3a8e6;
+  --tf-opt-pink: #e4aac7;
+  --tf-opt-rose: #deb0b5;
+}
+
+.tf-chip-prop {
+  --tf-chip-hue: var(--tf-ink-soft);
+  color: var(--tf-ink);
+  max-width: 16em;
+}
+
+.tf-chip-prop .tf-chip-name {
+  color: var(--tf-ink-soft);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* A defined option with no icon: a small disc in its colour. */
+.tf-prop-disc {
+  display: inline-block;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--tf-chip-hue);
+}
+
+/* A value that isn't one the property allows: a hollow ring, no colour, italic text. */
+.tf-prop-ring {
+  display: inline-block;
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.25px solid var(--tf-ink-faint);
+  box-sizing: border-box;
+}
+
+.tf-chip-prop.is-mismatch .tf-chip-text {
+  color: var(--tf-ink-soft);
+  font-style: italic;
+}
+
+.tf-chip-prop .tf-prop-tick {
+  color: var(--tf-ink-soft);
+}
+
+/* Column and group headers of a section grouped by a property. */
+.tf-group-mark.tf-prop-mark {
+  --tf-chip-hue: var(--tf-ink-soft);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--tf-chip-hue);
+  --icon-size: 14px;
+}
+
+.tf-group-mark.tf-prop-mark .tf-prop-disc {
+  width: 9px;
+  height: 9px;
+}
+
+/* 41-welcome.css */
+/*
+ * The welcome tab (src/finding/welcome.ts): the count, their own Today
+ * beside the same tasks drawn on a phone, three things to try, and a word
+ * about the TaskForge app. The colour names come from 40-finding.css.
+ */
+
+.workspace-leaf-content[data-type="taskforge-welcome"] .view-content.tf-welcome-content {
+  display: flex;
+  justify-content: center;
+  padding: 40px 28px;
+  overflow-y: auto;
+  container-type: inline-size;
+}
+
+.tf-welcome {
+  --tf-welcome-radius: 10px;
+  --tf-welcome-panel: var(--background-secondary);
+  width: min(100%, 58rem);
+  margin: auto 0;
+}
+
+/* An empty vault, or one still being read: one column. */
+.tf-welcome.is-narrow {
+  width: min(100%, 36rem);
+}
+
+/* ------------------------------------------------------------ Head */
+
+.tf-welcome-head {
+  margin-bottom: 26px;
+}
+
+.tf-welcome-mark {
+  width: 40px;
+  height: 40px;
+  color: var(--tf-ink);
+}
+
+.tf-welcome-mark svg {
+  width: 40px;
+  height: 40px;
+}
+
+h1.tf-welcome-title {
+  margin: 14px 0 4px;
+  font-size: 1.65em;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+h1.tf-welcome-title:focus {
+  outline: none;
+}
+
+h1.tf-welcome-title:focus-visible {
+  outline: 2px solid var(--tf-mint);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.tf-welcome-found {
+  font-size: var(--font-ui-medium);
+  line-height: 1.45;
+  color: var(--tf-ink-soft);
+}
+
+.tf-welcome-found code,
+.tf-welcome-tip code {
+  padding: 1px 6px;
+  border-radius: 5px;
+  border: 1px solid var(--tf-rule);
+  background: var(--tf-welcome-panel);
+  font-family: var(--tf-mono);
+  font-size: 0.88em;
+  color: var(--tf-ink);
+}
+
+h2.tf-welcome-label {
+  margin: 0 0 10px;
+  font-size: var(--font-ui-smaller);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tf-ink-faint);
+}
+
+/* ------------------------------------------------------------ Two columns */
+
+.tf-welcome-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+}
+
+.tf-welcome-col {
+  min-width: 0;
+}
+
+.tf-welcome-col.is-app {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ------------------------------------------------------------ Their Today */
+
+.tf-welcome-live > .block-language-taskforge,
+.tf-welcome-live .tf-embed {
+  margin: 0;
+}
+
+.tf-welcome-live .tf-embed {
+  border-radius: var(--tf-welcome-radius);
+}
+
+/* Room for the block while what it reads is worked out, so nothing jumps. */
+.tf-welcome-live.is-waiting {
+  min-height: 220px;
+  border: 1px solid var(--tf-rule);
+  border-radius: var(--tf-welcome-radius);
+}
+
+/* ------------------------------------------------------------ An empty vault */
+
+.tf-welcome-start {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 20px;
+  border: 1px solid var(--tf-rule);
+  border-radius: var(--tf-welcome-radius);
+  background: var(--tf-welcome-panel);
+}
+
+.tf-welcome-start-icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  margin-top: 1px;
+  color: var(--tf-mint);
+  --icon-size: 22px;
+}
+
+.tf-welcome-start-title {
+  font-weight: 600;
+}
+
+.tf-welcome-start-text {
+  margin-top: 3px;
+  font-size: var(--font-ui-small);
+  line-height: 1.45;
+  color: var(--tf-ink-soft);
+}
+
+.tf-welcome-start button {
+  margin-top: 14px;
+  min-height: 34px;
+  padding: 0 16px;
+}
+
+/* ------------------------------------------------------------ Tiles */
+
+.tf-welcome-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+button.tf-welcome-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 8px;
+  height: auto;
+  min-height: 0;
+  padding: 12px 14px 14px;
+  text-align: left;
+  white-space: normal;
+  border-radius: var(--tf-welcome-radius);
+  background: var(--tf-welcome-panel);
+  border: 1px solid var(--tf-rule);
+  box-shadow: none;
+  color: var(--tf-ink);
+  cursor: pointer;
+  transition:
+    border-color 120ms ease,
+    background-color 120ms ease,
+    transform 120ms ease;
+}
+
+button.tf-welcome-tile:hover {
+  border-color: color-mix(in srgb, var(--tf-mint) 55%, var(--tf-rule));
+  background: color-mix(in srgb, var(--tf-mint) 5%, var(--tf-welcome-panel));
+}
+
+button.tf-welcome-tile:active {
+  transform: translateY(1px);
+}
+
+button.tf-welcome-tile:focus-visible {
+  outline: 2px solid var(--tf-mint);
+  outline-offset: 2px;
+}
+
+.tf-welcome-tile-icon {
+  display: inline-flex;
+  height: 20px;
+  color: var(--tf-mint);
+  --icon-size: 20px;
+}
+
+.tf-welcome-tile-words {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.tf-welcome-tile-title {
+  font-weight: 600;
+  font-size: var(--font-ui-small);
+}
+
+.tf-welcome-tile-text {
+  font-size: var(--font-ui-smaller);
+  line-height: 1.4;
+  color: var(--tf-ink-soft);
+}
+
+/* ------------------------------------------------------------ Tips */
+
+.tf-welcome-tips {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.tf-welcome-tip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--font-ui-smaller);
+  line-height: 1.5;
+  color: var(--tf-ink-soft);
+}
+
+.tf-welcome-keys {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.tf-welcome-keys kbd {
+  min-width: 20px;
+  padding: 1px 6px;
+  border: 1px solid var(--tf-rule);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: var(--background-primary);
+  font-family: var(--font-interface);
+  font-size: var(--font-ui-smaller);
+  text-align: center;
+  color: var(--tf-ink-soft);
+}
+
+/* ------------------------------------------------------------ The phone */
+
+/* The app's own look, in either theme, so these colours are the app's and not the theme's. */
+.tf-welcome-phone-wrap {
+  --tf-phone-bg: #ffffff;
+  --tf-phone-ink: #171717;
+  --tf-phone-soft: #6b6b6b;
+  --tf-phone-rule: #f0f0f0;
+  --tf-phone-chip: #e2e2e2;
+  --tf-phone-frame: #1b1b1b;
+  --tf-phone-overdue: #c43b2f;
+  --tf-phone-tint: #efefef;
+  position: relative;
+  align-self: center;
+  width: 250px;
+  padding-top: 24px;
+  cursor: pointer;
+}
+
+.theme-dark .tf-welcome-phone-wrap {
+  --tf-phone-bg: #101010;
+  --tf-phone-ink: #ededed;
+  --tf-phone-soft: #9b9b9b;
+  --tf-phone-rule: #1f1f1f;
+  --tf-phone-chip: #2a2a2a;
+  --tf-phone-frame: #2c2c2c;
+  --tf-phone-overdue: #ff7b6e;
+  --tf-phone-tint: #242424;
+}
+
+.tf-welcome-phone {
+  position: relative;
+  height: 410px;
+  overflow: hidden;
+  padding: 12px 14px 0;
+  border-radius: 36px;
+  border: 7px solid var(--tf-phone-frame);
+  background: var(--tf-phone-bg);
+  color: var(--tf-phone-ink);
+  font-family: var(--font-interface);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 6%),
+    0 14px 36px rgb(0 0 0 / 10%);
+  transition: transform 200ms ease;
+}
+
+.tf-welcome-phone-wrap:hover .tf-welcome-phone {
+  transform: translateY(-2px);
+}
+
+.tf-welcome-phone-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.tf-welcome-phone-island {
+  width: 62px;
+  height: 18px;
+  margin-right: 28px;
+  border-radius: 10px;
+  background: #000;
+}
+
+.tf-welcome-phone-tabs {
+  display: flex;
+  gap: 12px;
+  margin: 30px 0 12px;
+  overflow: hidden;
+  font-size: 11px;
+  white-space: nowrap;
+  color: var(--tf-phone-soft);
+}
+
+.tf-welcome-phone-tabs .is-on {
+  font-weight: 600;
+  color: var(--tf-phone-ink);
+}
+
+.tf-welcome-phone-section {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--tf-phone-soft);
+}
+
+.tf-welcome-phone-count {
+  padding: 0 6px;
+  border-radius: 8px;
+  background: var(--tf-phone-tint);
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.tf-welcome-phone-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  font-size: 11.5px;
+  border-bottom: 1px solid var(--tf-phone-rule);
+  overflow: hidden;
+  transition:
+    height 280ms ease 380ms,
+    opacity 280ms ease 380ms,
+    border-color 280ms ease 380ms;
+}
+
+.tf-welcome-phone-row.is-overdue .tf-welcome-phone-title {
+  color: var(--tf-phone-overdue);
+}
+
+.tf-welcome-phone-box {
+  position: relative;
+  flex: 0 0 auto;
+  width: 13px;
+  height: 13px;
+  border: 1.5px solid #9a9a9a;
+  border-radius: 3px;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+.tf-welcome-phone-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color 160ms ease;
+}
+
+.tf-welcome-phone-chip {
+  flex: 0 0 auto;
+  max-width: 40%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 1px 6px;
+  border: 1px solid var(--tf-phone-chip);
+  border-radius: 5px;
+  font-size: 9.5px;
+  color: var(--tf-phone-soft);
+}
+
+.tf-welcome-phone-chip.is-hidden,
+.tf-welcome-phone-empty.is-hidden {
+  display: none;
+}
+
+/* Checked off: the box fills and ticks, the title greys, then the row folds away. */
+.tf-welcome-phone-row.is-leaving {
+  height: 0;
+  opacity: 0;
+  border-bottom-color: transparent;
+}
+
+.tf-welcome-phone-row.is-leaving .tf-welcome-phone-box {
+  background: var(--tf-phone-soft);
+  border-color: var(--tf-phone-soft);
+}
+
+.tf-welcome-phone-row.is-leaving .tf-welcome-phone-box::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 0;
+  width: 3px;
+  height: 7px;
+  border: solid var(--tf-phone-bg);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+
+.tf-welcome-phone-row.is-leaving .tf-welcome-phone-title {
+  color: var(--tf-phone-soft);
+  text-decoration: line-through;
+}
+
+.tf-welcome-phone-row.is-arriving {
+  animation: tf-welcome-arrive 320ms ease 420ms both;
+}
+
+@keyframes tf-welcome-arrive {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.tf-welcome-phone-empty {
+  padding: 20px 0;
+  font-size: 11px;
+  color: var(--tf-phone-soft);
+}
+
+.tf-welcome-phone-search {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 14px;
+  padding: 8px 12px;
+  border-radius: 16px;
+  border: 1px solid var(--tf-phone-chip);
+  background: var(--tf-phone-bg);
+  font-size: 10.5px;
+  color: var(--tf-phone-soft);
+}
+
+/* The reminder, over the top of the phone. */
+.tf-welcome-notify {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: -16px;
+  right: -16px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--background-primary) 92%, transparent);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--tf-rule);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 14%);
+  animation: tf-welcome-drop 520ms cubic-bezier(0.2, 0.8, 0.2, 1) 400ms both;
+}
+
+.tf-welcome-notify.is-new {
+  animation-delay: 700ms;
+}
+
+.tf-welcome-notify.is-hidden {
+  display: none;
+}
+
+@keyframes tf-welcome-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.tf-welcome-notify-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  color: var(--tf-ink-soft);
+}
+
+.tf-welcome-notify-mark {
+  display: inline-flex;
+  color: var(--tf-ink);
+}
+
+.tf-welcome-notify-mark svg {
+  width: 14px;
+  height: 14px;
+}
+
+.tf-welcome-notify-app {
+  flex: 1 1 auto;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.tf-welcome-notify-title {
+  margin-top: 3px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--tf-ink);
+}
+
+.tf-welcome-notify-text {
+  font-size: 11px;
+  color: var(--tf-ink-soft);
+}
+
+/* ------------------------------------------------------------ The app */
+
+.tf-welcome-app {
+  margin-top: 20px;
+}
+
+/* With no phone above it: a card of its own. */
+.tf-welcome-app.is-card {
+  margin-top: 28px;
+  padding: 16px 18px;
+  border: 1px solid var(--tf-rule);
+  border-radius: var(--tf-welcome-radius);
+}
+
+.tf-welcome-app.is-card .tf-welcome-app-mark {
+  display: inline-flex;
+}
+
+.tf-welcome-app-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.tf-welcome-app-mark {
+  display: none;
+  flex: 0 0 auto;
+  margin-top: 1px;
+  color: var(--tf-ink);
+}
+
+.tf-welcome-app-mark svg {
+  width: 24px;
+  height: 24px;
+}
+
+h3.tf-welcome-app-title {
+  margin: 0;
+  font-size: var(--font-ui-medium);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.tf-welcome-app-text {
+  margin-top: 4px;
+  font-size: var(--font-ui-small);
+  line-height: 1.5;
+  color: var(--tf-ink-soft);
+}
+
+/* Plain, not the accent: the app is offered, not pushed. */
+button.tf-welcome-get {
+  margin-top: 14px;
+  min-height: 34px;
+  padding: 0 16px;
+}
+
+.tf-welcome-fine {
+  margin-top: 8px;
+  font-size: var(--font-ui-smaller);
+  color: var(--tf-ink-faint);
+}
+
+/* ------------------------------------------------------------ End */
+
+.tf-welcome-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin-top: 32px;
+}
+
+button.tf-welcome-close {
+  height: auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  font-size: var(--font-ui-small);
+  color: var(--tf-ink-soft);
+  text-decoration: underline;
+  text-decoration-color: var(--tf-rule);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+button.tf-welcome-close:hover {
+  color: var(--tf-ink);
+}
+
+button.tf-welcome-close:focus-visible {
+  outline: 2px solid var(--tf-mint);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.tf-welcome-end-hint {
+  font-size: var(--font-ui-smaller);
+  color: var(--tf-ink-faint);
+}
+
+/* ------------------------------------------------------------ Narrow panes */
+
+@container (max-width: 780px) {
+  .tf-welcome-cols {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .tf-welcome-tiles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  button.tf-welcome-tile {
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+  }
+}
+
+/* Too narrow for the drawn phone to read: the app's words alone, in a card. */
+@container (max-width: 520px) {
+  .tf-welcome-phone-wrap,
+  h2.tf-welcome-label.is-phone-label {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------ Phones */
+
+/* On a phone the drawn one only takes room: the app's words, in a card, after their list. */
+.tf-welcome.is-phone .tf-welcome-phone-wrap,
+.tf-welcome.is-phone h2.tf-welcome-label.is-phone-label {
+  display: none;
+}
+
+.tf-welcome.is-phone .tf-welcome-cols {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+}
+
+.tf-welcome.is-phone .tf-welcome-tiles {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.tf-welcome.is-phone button.tf-welcome-tile {
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+  min-height: 56px;
+}
+
+.tf-welcome.is-phone .tf-welcome-cols .tf-welcome-app {
+  margin-top: 0;
+}
+
+.tf-welcome.is-phone .tf-welcome-app {
+  padding: 16px;
+  border: 1px solid var(--tf-rule);
+  border-radius: var(--tf-welcome-radius);
+}
+
+.tf-welcome.is-phone .tf-welcome-app-mark {
+  display: inline-flex;
+}
+
+.tf-welcome.is-phone button.tf-welcome-get,
+.tf-welcome.is-phone .tf-welcome-start button {
+  width: 100%;
+  min-height: 44px;
+}
+
+.is-phone .workspace-leaf-content[data-type="taskforge-welcome"] .view-content.tf-welcome-content {
+  padding: 28px 18px;
+}
+
+/* Clear of the phone's bottom bar. */
+.tf-welcome.is-phone {
+  padding-bottom: 96px;
+}
+
+@container (max-width: 520px) {
+  .tf-welcome-cols .tf-welcome-app {
+    margin-top: 0;
+    padding: 16px;
+    border: 1px solid var(--tf-rule);
+    border-radius: var(--tf-welcome-radius);
+  }
+
+  .tf-welcome-app-mark {
+    display: inline-flex;
+  }
+}
+
+/* ------------------------------------------------------------ Motion and contrast */
+
+@media (prefers-reduced-motion: reduce) {
+  .tf-welcome-notify,
+  .tf-welcome-phone-row.is-arriving {
+    animation: none;
+  }
+
+  .tf-welcome-phone,
+  .tf-welcome-phone-row,
+  .tf-welcome-phone-box,
+  .tf-welcome-phone-title,
+  button.tf-welcome-tile {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  button.tf-welcome-tile,
+  .tf-welcome-start,
+  .tf-welcome-phone {
+    border-color: CanvasText;
+  }
+}
+
+/* 42-quickadd.css */
+/* ------------------------------------------------------------------
+   Quick add: the New task window's title, read as it's typed. Each part
+   the parser read takes its property's hue in the line (colour only, so
+   the words keep their width), and is listed under it.
+   ------------------------------------------------------------------ */
+
+.tf-qa {
+  grid-column: 1 / -1;
+  position: relative;
+  min-width: 0;
+}
+
+/* The hues, for the line and the list under it. */
+.tf-task-modal {
+  --tf-qa-due: var(--tf-hue-due);
+  --tf-qa-scheduled: var(--tf-hue-scheduled);
+  --tf-qa-start: var(--tf-hue-start);
+  --tf-qa-repeat: var(--tf-hue-repeat);
+  --tf-qa-tag: var(--tf-hue-tag);
+  --tf-qa-context: var(--tf-hue-context, var(--tf-hue-tag));
+  --tf-qa-project: var(--tf-hue-project, var(--tf-hue-tag));
+  --tf-qa-quiet: var(--tf-hue-note);
+}
+
+.tf-task-modal .tf-qa input.tf-tm-title,
+.tf-qa-mirror {
+  font-family: var(--font-interface);
+  font-size: 1.35em;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: normal;
+  font-variant-ligatures: none;
+}
+
+.tf-qa-mirror {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  padding: 6px 0 8px;
+  border-bottom: 1px solid transparent;
+  overflow: hidden;
+  white-space: pre;
+  pointer-events: none;
+  color: var(--tf-ink);
+  visibility: hidden;
+}
+
+.tf-qa.has-tokens .tf-qa-mirror {
+  visibility: visible;
+}
+
+/* The typed text is drawn by the mirror under it; the caret and selection stay the input's. */
+.tf-task-modal .tf-qa.has-tokens input.tf-tm-title {
+  position: relative;
+  color: transparent;
+  caret-color: var(--tf-ink);
+}
+
+.tf-qa-tok.is-due { color: var(--tf-qa-due); }
+.tf-qa-tok.is-scheduled { color: var(--tf-qa-scheduled); }
+.tf-qa-tok.is-start,
+.tf-qa-tok.is-time { color: var(--tf-qa-start); }
+.tf-qa-tok.is-done { color: var(--tf-done); }
+.tf-qa-tok.is-recurrence { color: var(--tf-qa-repeat); }
+.tf-qa-tok.is-tag { color: var(--tf-qa-tag); }
+.tf-qa-tok.is-context { color: var(--tf-qa-context); }
+.tf-qa-tok.is-project { color: var(--tf-qa-project); }
+.tf-qa-tok.is-priority { color: var(--tf-p-high); }
+.tf-qa-tok.is-p-highest { color: var(--tf-p-highest); }
+.tf-qa-tok.is-p-high { color: var(--tf-p-high); }
+.tf-qa-tok.is-p-medium { color: var(--tf-p-medium); }
+.tf-qa-tok.is-p-low { color: var(--tf-p-low); }
+.tf-qa-tok.is-p-lowest { color: var(--tf-p-lowest); }
+.tf-qa-tok.is-status,
+.tf-qa-tok.is-property,
+.tf-qa-tok.is-reminder,
+.tf-qa-tok.is-location { color: var(--tf-qa-quiet); }
+.tf-qa-tok.is-dropped {
+  color: var(--text-error);
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in srgb, var(--text-error) 70%, transparent);
+}
+
+/* What was read, under the line. */
+.tf-qa-read {
+  grid-column: 1 / -1;
+  display: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+}
+
+.tf-qa-read.is-shown {
+  display: flex;
+}
+
+.tf-qa-hint {
+  color: var(--tf-ink-faint);
+  font-size: var(--font-ui-smaller);
+}
+
+.tf-qa-chip {
+  --tf-qa-hue: var(--tf-qa-quiet);
+}
+
+.tf-task-modal button.tf-qa-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 6px 0 8px;
+  border: none;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--tf-qa-hue) 13%, transparent);
+  box-shadow: none;
+  color: color-mix(in srgb, var(--tf-qa-hue) 60%, var(--tf-ink));
+  font-size: var(--font-ui-smaller);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+.tf-task-modal button.tf-qa-chip:hover,
+.tf-task-modal button.tf-qa-chip:focus-visible {
+  background: color-mix(in srgb, var(--tf-qa-hue) 20%, transparent);
+}
+
+.tf-qa-chip.is-due { --tf-qa-hue: var(--tf-qa-due); }
+.tf-qa-chip.is-scheduled { --tf-qa-hue: var(--tf-qa-scheduled); }
+.tf-qa-chip.is-start,
+.tf-qa-chip.is-duration { --tf-qa-hue: var(--tf-qa-start); }
+.tf-qa-chip.is-recurrence { --tf-qa-hue: var(--tf-qa-repeat); }
+.tf-qa-chip.is-tag { --tf-qa-hue: var(--tf-qa-tag); }
+.tf-qa-chip.is-context { --tf-qa-hue: var(--tf-qa-context); }
+.tf-qa-chip.is-project { --tf-qa-hue: var(--tf-qa-project); }
+.tf-qa-chip.is-priority,
+.tf-qa-chip.is-p-high { --tf-qa-hue: var(--tf-p-high); }
+.tf-qa-chip.is-p-highest { --tf-qa-hue: var(--tf-p-highest); }
+.tf-qa-chip.is-p-medium { --tf-qa-hue: var(--tf-p-medium); }
+.tf-qa-chip.is-p-low { --tf-qa-hue: var(--tf-p-low); }
+.tf-qa-chip.is-p-lowest { --tf-qa-hue: var(--tf-p-lowest); }
+.tf-qa-chip.is-dropped { --tf-qa-hue: var(--text-error); }
+.tf-qa-chip.is-dropped .tf-qa-chip-text { text-decoration: line-through; }
+
+.tf-qa-chip-icon,
+.tf-qa-chip-x {
+  display: inline-flex;
+}
+
+.tf-qa-chip-icon svg {
+  width: 13px;
+  height: 13px;
+  color: var(--tf-qa-hue);
+}
+
+/* The x says what pressing does; it brightens with the chip. */
+.tf-qa-chip-x svg {
+  width: 12px;
+  height: 12px;
+  opacity: 0.45;
+  transition: opacity 120ms ease;
+}
+
+.tf-qa-chip:hover .tf-qa-chip-x svg,
+.tf-qa-chip:focus-visible .tf-qa-chip-x svg {
+  opacity: 0.9;
+}
+
+.is-phone .tf-task-modal button.tf-qa-chip,
+.is-phone.tf-task-modal button.tf-qa-chip {
+  height: 30px;
+  border-radius: 15px;
+}
+
+/* A field the title fills: its value shown, changed in the title. */
+.tf-tm-row.is-claimed .tf-tm-clear,
+.tf-tm-row.is-claimed .tf-tm-pick {
+  display: none;
+}
+
+.tf-task-modal .tf-tm-row.is-claimed input.tf-tm-input,
+.tf-task-modal .tf-tm-row.is-claimed select.tf-tm-select {
+  opacity: 1;
+  color: var(--tf-ink-soft);
+  cursor: default;
+}
+
+.tf-tm-words-from {
+  margin-left: 6px;
+  color: var(--tf-ink-faint);
+}
+
+.tf-tm-row.is-claimed .tf-tm-priority[aria-disabled="true"] {
+  cursor: default;
+}
+
+.tf-tm-row.is-claimed .tf-tm-priority[aria-disabled="true"]:not(.is-selected) {
+  opacity: 0.5;
+}
+
+.tf-tm-chip.is-from-title {
+  padding-right: 7px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tf-tm-hue) 35%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tf-task-modal button.tf-qa-chip,
+  .tf-qa-chip-x svg {
+    transition: none;
+  }
+}
+
+/* 45-tasknote.css */
+/*
+ * A task note, marked as a task where it's read (src/tasknote): the status
+ * box before the note's own title, and one quiet line under it. The title
+ * is Obsidian's own element; only its start is padded to make room.
+ *
+ * --tf-tn-size (the title's font size) and --tf-tn-top (where its first
+ * line's middle is) are measured from the title, so the box fits any theme.
+ */
+
+.tf-tn {
+  --tf-ink: var(--text-normal);
+  --tf-ink-soft: var(--text-muted);
+  --tf-ink-faint: var(--text-faint);
+  /* The box, and the box plus its gap, in parts of the title's size. */
+  --tf-tn-box: calc(var(--tf-tn-size, 26px) * 0.72);
+  --tf-tn-indent: calc(var(--tf-tn-size, 26px) * 1.12);
+}
+
+/* ------------------------------------------------------------ the box */
+
+.tf-tn-slot {
+  position: relative;
+  height: 0;
+  margin: 0;
+  padding: 0;
+}
+
+/* In ems of the title's own size, the same room the indent below leaves. */
+.tf-tn-slot + .inline-title {
+  padding-inline-start: 1.12em;
+}
+
+/* Specific enough to stay put where phones make every box relative. */
+.tf-tn-slot > .tf-check.tf-tn-title-box.tf-tn-box {
+  position: absolute;
+  inset-inline-start: -4px;
+  top: calc(var(--tf-tn-top, 6px) - 4px);
+  width: var(--tf-tn-box);
+  height: var(--tf-tn-box);
+  margin: 0;
+  padding: 4px;
+  box-sizing: content-box;
+  border-radius: var(--radius-s);
+  z-index: 1;
+}
+
+.tf-tn .tf-check svg {
+  width: 100%;
+  height: 100%;
+}
+
+.tf-tn-slot .tf-check.tf-tn-title-box:hover {
+  background: var(--background-modifier-hover);
+}
+
+/* With the inline title off, the box starts the line instead. */
+body:not(.show-inline-title) .tf-tn-slot,
+body.show-inline-title .tf-tn-line-box {
+  display: none;
+}
+
+/* ----------------------------------------------------------- the line */
+
+.tf-tn-line {
+  margin: 0 0 var(--size-4-3);
+  padding: 0;
+}
+
+body.show-inline-title .tf-tn-line {
+  padding-inline-start: var(--tf-tn-indent);
+  /* Tucked under the title the way a subtitle sits, not a block away. */
+  margin-top: -4px;
+}
+
+.tf-tn-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 var(--size-4-2);
+  min-height: 24px;
+  font-family: var(--font-interface);
+  font-size: var(--font-ui-small);
+  font-weight: var(--font-normal);
+  line-height: 1.4;
+  color: var(--text-muted);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.tf-tn-row > .tf-check.tf-tn-line-box.tf-tn-box {
+  width: 16px;
+  height: 16px;
+  margin: 0 2px 0 0;
+}
+
+.tf-tn-line .tf-tn-bit + .tf-tn-bit::before {
+  content: "·";
+  margin-inline-end: var(--size-4-2);
+  color: var(--text-faint);
+}
+
+.tf-tn-line .tf-tn-gap + .tf-tn-bit::before {
+  content: none;
+}
+
+.tf-tn-status {
+  color: var(--text-normal);
+}
+
+.tf-tn-line.is-closed .tf-tn-status {
+  color: var(--text-muted);
+}
+
+.tf-tn-gap {
+  flex: 1 1 auto;
+}
+
+/* Buttons that read as text: no fill, no border. */
+.tf-tn-line button.tf-tn-link {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  color: inherit;
+  cursor: var(--cursor-link);
+  border-radius: var(--radius-s);
+  white-space: nowrap;
+}
+
+.tf-tn-line button.tf-tn-link:hover {
+  color: var(--text-normal);
+  text-decoration: underline;
+  text-decoration-color: var(--text-faint);
+  text-underline-offset: 2px;
+}
+
+.tf-tn-line button.tf-tn-date.is-overdue {
+  color: var(--text-error);
+}
+
+.tf-tn-line button.tf-tn-date.is-today {
+  color: var(--tf-mint);
+}
+
+.tf-tn-line button.tf-tn-open {
+  color: var(--text-faint);
+}
+
+.tf-tn-line button.tf-tn-open:hover {
+  color: var(--text-normal);
+}
+
+/* ------------------------------------------------------- the keyboard */
+
+.tf-tn .tf-check.is-actionable:focus-visible,
+.tf-tn-line button.tf-tn-link:focus-visible {
+  outline: 2px solid var(--tf-mint);
+  outline-offset: 2px;
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+/* --------------------------------------------------------- the phone */
+
+/* Phone and wide forms are both drawn; the body's class picks one. */
+body:not(.is-phone) .tf-tn-phone,
+body.is-phone .tf-tn-wide {
+  display: none;
+}
+
+.tf-tn-progress,
+.tf-tn-chevron,
+.tf-tn-progress-icon {
+  display: inline-flex;
+  align-items: center;
+}
+
+.tf-tn-progress {
+  gap: 4px;
+}
+
+.tf-tn-progress-icon {
+  --icon-size: 14px;
+  color: var(--text-faint);
+}
+
+.tf-tn-chevron {
+  --icon-size: 16px;
+}
+
+/* A phone keeps the line to one row, ending in the card's arrow. */
+body.is-phone .tf-tn-row {
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  overflow: hidden;
+  cursor: var(--cursor-link);
+}
+
+body.is-phone .tf-tn-line .tf-tn-bit {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body.is-phone .tf-tn-line .tf-tn-status,
+body.is-phone .tf-tn-line .tf-tn-link,
+body.is-phone .tf-tn-line .tf-tn-subtasks {
+  flex-shrink: 0;
+}
+
+body.is-phone .tf-tn-line button.tf-tn-open {
+  padding: 4px 0 4px 8px;
+}
+
+@media (forced-colors: active) {
+  .tf-tn .tf-check.is-actionable:focus-visible,
+  .tf-tn-line button.tf-tn-link:focus-visible {
+    outline: 2px solid Highlight;
+  }
+}
+
+/* 50-card.css */
+/*
+ * The task card: the window a click on a task opens (a sheet on phones),
+ * the details pane beside the main view's list, the hover preview, and the
+ * filter box. Spacing follows the app's quick look card (task_peek_rhythm:
+ * 4, 8, 12, 16), with 1px rules, small radii and the mint accent for focus
+ * and today. Colours come from Obsidian's variables, so every theme fits.
+ */
+
+.tf-peek,
+.tf-peek-hover,
+.tf-peek-modal,
+.tf-details {
+  --tf-ink: var(--text-normal);
+  --tf-ink-soft: var(--text-muted);
+  --tf-ink-faint: var(--text-faint);
+  --tf-rule: var(--background-modifier-border);
+  --tf-hover: var(--background-modifier-hover);
+  --tf-overdue: var(--color-red);
+  --tf-overdue-text: color-mix(in srgb, var(--color-red) 75%, var(--tf-ink));
+  --tf-mono: var(--font-monospace);
+  --tf-peek-pad: 16px;
+  --tf-peek-gap: 8px;
+}
+
+/* Option colours, as the app's palette names them. */
+.tf-peek-pill { --tf-opt: var(--tf-ink-faint); }
+.tf-peek-pill[data-color="grey"] { --tf-opt: #8a8f98; }
+.tf-peek-pill[data-color="orange"] { --tf-opt: #d98a4a; }
+.tf-peek-pill[data-color="amber"] { --tf-opt: #d4bb49; }
+.tf-peek-pill[data-color="green"] { --tf-opt: #6fa96b; }
+.tf-peek-pill[data-color="teal"] { --tf-opt: #4fa8a0; }
+.tf-peek-pill[data-color="blue"] { --tf-opt: #4b90c9; }
+.tf-peek-pill[data-color="indigo"] { --tf-opt: #7280d9; }
+.tf-peek-pill[data-color="purple"] { --tf-opt: #9c6ed9; }
+.tf-peek-pill[data-color="pink"] { --tf-opt: #d4699e; }
+.tf-peek-pill[data-color="rose"] { --tf-opt: #c97b84; }
+
+@media (prefers-contrast: more) {
+  .tf-peek,
+  .tf-peek-hover {
+    --tf-ink-soft: var(--text-normal);
+    --tf-ink-faint: var(--text-muted);
+    --tf-rule: var(--text-muted);
+  }
+}
+
+/* ------------------------------------------------------------- window */
+
+.modal.tf-peek-modal {
+  width: min(560px, calc(100vw - 32px));
+  max-height: min(760px, calc(100vh - 64px));
+  height: auto;
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: tf-peek-in 160ms ease-out;
+}
+
+.tf-peek-modal > .modal-close-button,
+.tf-peek-modal > .modal-header-button,
+.tf-peek-modal > .modal-header,
+.tf-peek-modal .modal-header {
+  display: none;
+}
+
+.tf-peek-modal .modal-content.tf-peek-modal-content {
+  margin: 0;
+  padding: 0;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+@keyframes tf-peek-in {
+  from { opacity: 0; transform: translateY(6px) scale(0.99); }
+  to { opacity: 1; transform: none; }
+}
+
+/* A phone: a sheet from the bottom, as the app's quick look. */
+.tf-peek-container:has(.tf-peek-modal.is-phone) {
+  align-items: flex-end;
+}
+
+.modal.tf-peek-modal.is-phone {
+  width: 100%;
+  max-width: 100%;
+  max-height: calc(100% - var(--safe-area-inset-top, 0px) - 40px);
+  margin-top: auto;
+  border-radius: 12px 12px 0 0;
+  border-bottom: none;
+  padding-bottom: var(--safe-area-inset-bottom, 0px);
+  animation: tf-sheet-in 240ms ease-out;
+}
+
+.modal.tf-peek-modal.is-phone::before {
+  content: "";
+  display: block;
+  flex: none;
+  width: 36px;
+  height: 4px;
+  margin: 8px auto 0;
+  border-radius: 2px;
+  background: var(--background-modifier-border-hover);
+}
+
+@keyframes tf-sheet-in {
+  from { transform: translateY(40%); opacity: 0.4; }
+  to { transform: none; opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal.tf-peek-modal,
+  .tf-details.is-open,
+  .tf-peek-popover {
+    animation: none;
+  }
+  .tf-peek * {
+    transition: none !important;
+  }
+}
+
+/* --------------------------------------------------------------- card */
+
+.tf-peek {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  color: var(--tf-ink);
+}
+
+.tf-peek-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.tf-peek-head {
+  flex: none;
+  padding: 12px var(--tf-peek-pad) 10px;
+  border-bottom: 1px solid var(--tf-rule);
+}
+
+.tf-peek-topline {
+  display: flex;
+  align-items: center;
+  gap: var(--tf-peek-gap);
+  min-height: 28px;
+  margin: 0 -6px 4px;
+}
+
+.tf-peek button.tf-peek-where {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  height: 26px;
+  padding: 0 6px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--tf-ink-soft);
+  font-size: var(--font-ui-smaller);
+  cursor: pointer;
+}
+
+.tf-peek button.tf-peek-where:hover {
+  background: var(--tf-hover);
+  color: var(--tf-ink);
+}
+
+.tf-peek-where-icon {
+  display: inline-flex;
+  --icon-size: 13px;
+  color: var(--tf-ink-faint);
+}
+
+.tf-peek-where-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tf-peek-nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: auto;
+  flex: none;
+}
+
+.tf-peek-position {
+  margin-right: 4px;
+  font-size: var(--font-ui-smaller);
+  font-variant-numeric: tabular-nums;
+  color: var(--tf-ink-soft);
+}
+
+.tf-peek .tf-peek-icon-button {
+  padding: 4px;
+  --icon-size: 16px;
+  color: var(--tf-ink-soft);
+}
+
+.tf-peek-titlerow {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.tf-peek .tf-peek-check {
+  width: 20px;
+  height: 20px;
+  margin-top: 6px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}
+
+.tf-peek .tf-peek-check svg {
+  width: 20px;
+  height: 20px;
+}
+
+.tf-peek textarea.tf-peek-title-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 32px;
+  padding: 3px 6px;
+  margin-left: -6px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  box-shadow: none;
+  height: var(--tf-title-height, auto);
+  resize: none;
+  overflow: hidden;
+  color: var(--tf-ink);
+  font-family: inherit;
+  font-size: 1.2em;
+  font-weight: 600;
+  line-height: 1.35;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.tf-peek.tf-font-mono textarea.tf-peek-title-input {
+  font-family: var(--tf-mono);
+}
+
+.tf-peek textarea.tf-peek-title-input:hover {
+  background: var(--tf-hover);
+}
+
+.tf-peek textarea.tf-peek-title-input:focus {
+  background: var(--background-modifier-form-field);
+  border-color: var(--background-modifier-border-focus);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--tf-mint) 30%, transparent);
+}
+
+.tf-peek.is-closed textarea.tf-peek-title-input:not(:focus) {
+  color: var(--tf-ink-soft);
+  text-decoration: line-through;
+  text-decoration-color: var(--tf-ink-faint);
+}
+
+.tf-peek-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px var(--tf-peek-pad) 16px;
+  overscroll-behavior: contain;
+}
+
+.tf-peek-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--color-yellow) 14%, transparent);
+  color: var(--tf-ink);
+  font-size: var(--font-ui-small);
+  line-height: 1.4;
+}
+
+.tf-peek-banner-icon {
+  display: inline-flex;
+  margin-top: 2px;
+  --icon-size: 14px;
+  color: color-mix(in srgb, var(--color-yellow) 70%, var(--tf-ink));
+}
+
+/* -------------------------------------------------------------- chips */
+
+.tf-peek-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tf-peek button.tf-peek-chip {
+  --tf-chip-hue: var(--tf-ink-faint);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  max-width: 100%;
+  padding: 0 10px;
+  border: 1px solid var(--tf-rule);
+  border-radius: 6px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--tf-ink);
+  font-size: var(--font-ui-small);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.tf-peek button.tf-peek-chip:hover,
+.tf-peek button.tf-peek-chip.is-open {
+  background: var(--tf-hover);
+  border-color: var(--background-modifier-border-hover);
+}
+
+.tf-peek button.tf-peek-chip:focus-visible,
+.tf-peek button:focus-visible,
+.tf-peek textarea:focus-visible,
+.tf-peek .tf-peek-check:focus-visible {
+  outline: 2px solid var(--tf-mint);
+  outline-offset: 1px;
+}
+
+.tf-peek-chip-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tf-peek-chip-icon {
+  display: inline-flex;
+  --icon-size: 14px;
+  color: var(--tf-chip-hue);
+}
+
+.tf-peek .tf-peek-chip-glyph {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+}
+
+.tf-peek .tf-peek-chip-glyph svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Prefixed so they outrank the grey default on .tf-peek button.tf-peek-chip. */
+.tf-peek .tf-peek-chip.is-due { --tf-chip-hue: var(--tf-hue-due); }
+.tf-peek .tf-peek-chip.is-scheduled { --tf-chip-hue: var(--tf-hue-scheduled); }
+.tf-peek .tf-peek-chip.is-start { --tf-chip-hue: var(--tf-hue-start); }
+.tf-peek .tf-peek-chip.is-repeat { --tf-chip-hue: var(--tf-hue-repeat); }
+.tf-peek .tf-peek-chip.is-duration { --tf-chip-hue: var(--tf-hue-note); }
+.tf-peek .tf-peek-chip.is-tags { --tf-chip-hue: var(--tf-hue-tag); }
+.tf-peek .tf-peek-chip.is-contexts { --tf-chip-hue: var(--tf-hue-context); }
+.tf-peek .tf-peek-chip.is-projects { --tf-chip-hue: var(--tf-hue-project); }
+
+/* A set tag, context or project wears its hue, as on the list. */
+.tf-peek button.tf-peek-chip.is-value.is-tags,
+.tf-peek button.tf-peek-chip.is-value.is-contexts,
+.tf-peek button.tf-peek-chip.is-value.is-projects {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--tf-chip-hue) 12%, transparent);
+  color: color-mix(in srgb, var(--tf-chip-hue) 62%, var(--tf-ink));
+}
+
+.tf-peek button.tf-peek-chip.is-value.is-tags:hover,
+.tf-peek button.tf-peek-chip.is-value.is-contexts:hover,
+.tf-peek button.tf-peek-chip.is-value.is-projects:hover {
+  background: color-mix(in srgb, var(--tf-chip-hue) 20%, transparent);
+}
+
+.tf-peek button.tf-peek-chip.is-today {
+  border-color: color-mix(in srgb, var(--tf-mint) 50%, transparent);
+  color: color-mix(in srgb, var(--tf-mint) 80%, var(--tf-ink));
+}
+
+.tf-peek button.tf-peek-chip.is-overdue {
+  border-color: color-mix(in srgb, var(--tf-overdue) 45%, transparent);
+  color: var(--tf-overdue-text);
+}
+
+.tf-peek button.tf-peek-chip.is-overdue .tf-peek-chip-icon {
+  color: var(--tf-overdue);
+}
+
+/* Empty fields: quiet, so the values read first. */
+.tf-peek button.tf-peek-chip.is-add {
+  border-style: dashed;
+  color: var(--tf-ink-soft);
+  font-weight: 400;
+}
+
+.tf-peek button.tf-peek-chip.is-add .tf-peek-chip-icon {
+  color: inherit;
+}
+
+.tf-peek button.tf-peek-chip.is-add:hover,
+.tf-peek button.tf-peek-chip.is-add:focus-visible {
+  color: var(--tf-ink);
+}
+
+.tf-peek-chip-plus {
+  font-weight: 600;
+  margin-right: -1px;
+}
+
+.tf-peek button.tf-peek-chip.is-more {
+  border-color: transparent;
+  color: var(--tf-ink-soft);
+  font-weight: 400;
+}
+
+.tf-peek button.tf-peek-chip.is-more:hover {
+  color: var(--tf-ink);
+}
+
+.tf-peek-chip-key {
+  color: var(--tf-ink-soft);
+  font-weight: 400;
+}
+
+.tf-peek-chip.is-prop.is-mismatch {
+  border-style: dotted;
+}
+
+.tf-peek-chip-warn {
+  display: inline-flex;
+  --icon-size: 13px;
+  color: var(--color-orange);
+}
+
+.tf-peek-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--tf-opt) 18%, transparent);
+  color: color-mix(in srgb, var(--tf-opt) 55%, var(--tf-ink));
+  font-size: var(--font-ui-smaller);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------ pickers */
+
+.tf-peek-popover {
+  position: fixed;
+  top: var(--tf-popover-top, auto);
+  left: var(--tf-popover-left, auto);
+  width: var(--tf-popover-width, auto);
+  z-index: var(--layer-menu);
+  max-height: min(420px, calc(100vh - 16px));
+  overflow-y: auto;
+  padding: 10px 12px 12px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+  background: var(--background-primary);
+  box-shadow: var(--shadow-s);
+  animation: tf-peek-in 120ms ease-out;
+}
+
+.tf-peek-popover .tf-tm-row {
+  display: block;
+  padding: 0;
+}
+
+.tf-peek-popover .tf-tm-label {
+  min-height: 0;
+  margin: 2px 0 6px;
+  font-size: var(--font-ui-smaller);
+}
+
+.tf-peek-quick {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.tf-peek-popover button.tf-peek-quick-day {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  height: auto;
+  padding: 6px 9px;
+  border: 1px solid var(--tf-rule);
+  border-radius: 6px;
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+  text-align: left;
+}
+
+.tf-peek-popover button.tf-peek-quick-day:hover {
+  background: var(--tf-hover);
+}
+
+.tf-peek-popover button.tf-peek-quick-day.is-current,
+.tf-peek-popover button.tf-peek-option.is-current {
+  border-color: color-mix(in srgb, var(--tf-mint) 60%, transparent);
+  background: color-mix(in srgb, var(--tf-mint) var(--tf-select-mix), transparent);
+}
+
+.tf-peek-quick-label {
+  font-size: var(--font-ui-small);
+  font-weight: 500;
+  color: var(--tf-ink);
+}
+
+.tf-peek-quick-date {
+  font-size: var(--font-ui-smaller);
+  color: var(--tf-ink-soft);
+}
+
+.tf-peek-repeat-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.tf-peek-popover button.tf-peek-option {
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--tf-rule);
+  border-radius: 6px;
+  background: transparent;
+  box-shadow: none;
+  font-size: var(--font-ui-small);
+  cursor: pointer;
+}
+
+.tf-peek-popover button.tf-peek-option:hover {
+  background: var(--tf-hover);
+}
+
+.tf-peek-picker-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: var(--font-ui-smaller);
+  color: var(--tf-ink-soft);
+}
+
+.tf-peek input.tf-peek-input,
+.tf-peek-popover input.tf-peek-input {
+  width: 100%;
+  height: 30px;
+}
+
+.tf-peek-picker-words {
+  min-height: 1.35em;
+  margin-top: 4px;
+  font-size: var(--font-ui-smaller);
+  color: color-mix(in srgb, var(--tf-hue-repeat) 75%, var(--tf-ink));
+}
+
+.tf-peek-picker-words.is-bad {
+  color: var(--text-error);
+}
+
+.tf-peek-picker-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.tf-peek button.tf-peek-picker-button {
+  height: 28px;
+  padding: 0 12px;
+  font-size: var(--font-ui-small);
+}
+
+.tf-peek button.tf-peek-picker-button.mod-quiet {
+  margin-right: auto;
+  background: transparent;
+  box-shadow: none;
+  color: var(--tf-ink-soft);
+}
+
+.tf-peek button.tf-peek-picker-button.mod-quiet:hover {
+  background: var(--tf-hover);
+  color: var(--tf-ink);
+}
+
+/* ----------------------------------------------------------- sections */
+
+.tf-peek-section {
+  margin-top: 20px;
+}
+
+.tf-peek-section-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 24px;
+  margin-bottom: 6px;
+}
+
+.tf-peek-section-head.is-sub {
+  margin-top: 14px;
+}
+
+.tf-peek-section-title {
+  font-size: var(--font-ui-smaller);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--tf-ink-soft);
+}
+
+.tf-peek-section-aside {
+  font-size: var(--font-ui-smaller);
+  color: var(--tf-ink-soft);
+}
+
+.tf-peek-section-head .tf-peek-icon-button {
+  margin-left: auto;
+  padding: 3px;
+  --icon-size: 14px;
+}
+
+/* Notes */
+.tf-peek-desc-clip {
+  position: relative;
+}
+
+.tf-peek-desc-clip.is-clipped {
+  max-height: var(--tf-desc-max, 9.6em);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 2.4em), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 2.4em), transparent);
+}
+
+.tf-peek-desc-body {
+  font-size: var(--font-text-size);
+  line-height: 1.6;
+  color: var(--tf-ink);
+  overflow-wrap: anywhere;
+}
+
+.tf-peek-desc-body > :first-child {
+  margin-top: 0;
+}
+
+.tf-peek-desc-body > :last-child {
+  margin-bottom: 0;
+}
+
+.tf-peek-desc-body p {
+  margin: 0 0 0.6em;
+}
+
+.tf-peek-desc-body ul,
+.tf-peek-desc-body ol {
+  margin: 0 0 0.6em;
+  padding-inline-start: 1.4em;
+}
+
+.tf-peek button.tf-peek-desc-more,
+.tf-peek button.tf-peek-desc-add {
+  height: auto;
+  margin-top: 6px;
+  padding: 2px 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  color: color-mix(in srgb, var(--tf-mint) 85%, var(--tf-ink));
+  font-size: var(--font-ui-small);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.tf-peek button.tf-peek-desc-add {
+  margin-top: 0;
+  color: var(--tf-ink-soft);
+  font-weight: 400;
+}
+
+.tf-peek button.tf-peek-desc-add:hover,
+.tf-peek button.tf-peek-desc-more:hover {
+  color: var(--tf-ink);
+  text-decoration: underline;
+}
+
+.tf-peek textarea.tf-peek-desc-input {
+  display: block;
+  width: 100%;
+  height: var(--tf-notes-height, auto);
+  min-height: 9em;
+  max-height: min(60vh, 32em);
+  margin: 0;
+  padding: 8px 10px;
+  resize: none;
+  overflow-y: hidden;
+  font-family: inherit;
+  font-size: var(--font-text-size);
+  line-height: 1.6;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.tf-peek textarea.tf-peek-desc-input.is-scrollable {
+  overflow-y: auto;
+}
+
+.tf-peek textarea.tf-peek-desc-input:focus,
+.tf-peek textarea.tf-peek-desc-input:focus-visible {
+  outline: none;
+  border-color: var(--background-modifier-border-focus);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--tf-mint) 30%, transparent);
+}
+
+.tf-peek textarea.tf-peek-desc-input[aria-invalid="true"] {
+  border-color: var(--text-error);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--text-error) 20%, transparent);
+}
+
+.tf-peek textarea.tf-peek-desc-input.is-inline {
+  min-height: calc(3 * 1.6em + 18px);
+}
+
+.tf-peek-desc.is-editing .tf-peek-section-head {
+  margin-bottom: 8px;
+}
+
+.tf-peek-desc.is-editing .tf-peek-hint {
+  margin-top: 6px;
+}
+
+.tf-peek-desc-clip.is-editable {
+  margin: -4px -8px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  cursor: text;
+  transition: background-color 120ms ease;
+}
+
+.tf-peek-desc-clip.is-editable.is-clipped {
+  max-height: calc(var(--tf-desc-max, 9.6em) + 8px);
+}
+
+.tf-peek-desc-clip.is-editable:hover {
+  background: var(--tf-hover);
+}
+
+.tf-peek-desc-problem {
+  margin-top: 6px;
+  font-size: var(--font-ui-smaller);
+  line-height: 1.45;
+  color: var(--text-error);
+}
+
+.tf-peek-hint {
+  margin-top: 4px;
+  font-size: var(--font-ui-smaller);
+  color: var(--tf-ink-soft);
+}
+
+/* Relationships */
+.tf-peek-rel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+  margin: 0 -6px;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.tf-peek-rel:hover {
+  background: var(--tf-hover);
+}
+
+.tf-peek .tf-peek-rel-check {
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  height: 16px;
+  width: 16px;
+}
+
+.tf-peek button.tf-peek-rel-title {
+  flex: 1;
+  min-width: 0;
+  height: auto;
+  padding: 3px 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  color: var(--tf-ink);
+  font-size: var(--font-ui-small);
+  font-weight: 500;
+  text-align: left;
+  justify-content: flex-start;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.tf-peek-rel.is-closed .tf-peek-rel-title {
+  color: var(--tf-ink-soft);
+  text-decoration: line-through;
+  text-decoration-color: var(--tf-ink-faint);
+}
+
+.tf-peek-rel-date {
+  flex: none;
+  font-size: var(--font-ui-smaller);
+  color: var(--tf-ink-soft);
+}
+
+.tf-peek-rel-date.is-today {
+  color: color-mix(in srgb, var(--tf-mint) 80%, var(--tf-ink));
+}
+
+.tf-peek-rel-date.is-overdue {
+  color: var(--tf-overdue-text);
+}
+
+.tf-peek-rel.is-missing {
+  color: var(--tf-ink-soft);
+  font-size: var(--font-ui-small);
+}
+
+.tf-peek-rel-icon {
+  display: inline-flex;
+  --icon-size: 15px;
+  color: var(--tf-ink-faint);
+}
+
+/* Properties */
+.tf-peek-prop {
+  display: grid;
+  grid-template-columns: minmax(96px, 34%) minmax(0, 1fr);
+  align-items: center;
+  column-gap: 12px;
+  min-height: 32px;
+  padding: 2px 0;
+}
+
+.tf-peek-prop-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: var(--font-ui-small);
+  color: var(--tf-ink-soft);
+}
+
+.tf-peek-prop-name > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tf-peek-prop-icon {
+  display: inline-flex;
+  flex: none;
+  --icon-size: 14px;
+  color: var(--tf-ink-faint);
+}
+
+.tf-peek-prop-editor {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: var(--font-ui-small);
+}
+
+.tf-peek-prop-editor input[type="text"],
+.tf-peek-prop-editor input[type="number"],
+.tf-peek-prop-editor input[type="date"],
+.tf-peek-prop-editor input[type="datetime-local"] {
+  flex: 1;
+  min-width: 0;
+  height: 28px;
+  font-size: var(--font-ui-small);
+}
+
+.tf-peek-prop-value {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--tf-ink);
+  overflow-wrap: anywhere;
+}
+
+.tf-peek-prop-value.is-mismatch {
+  font-family: var(--tf-mono);
+  font-size: var(--font-ui-smaller);
+}
+
+.tf-peek-prop-empty {
+  color: var(--tf-ink-soft);
+}
+
+.tf-peek-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.tf-peek button.tf-peek-pill-remove {
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  margin-right: -3px;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+  --icon-size: 11px;
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+.tf-peek button.tf-peek-pill-remove:hover {
+  opacity: 1;
+}
+
+.tf-peek button.tf-peek-prop-pick {
+  height: 22px;
+  padding: 0 8px;
+  border: 1px dashed var(--tf-rule);
+  background: transparent;
+  box-shadow: none;
+  color: var(--tf-ink-soft);
+  font-size: var(--font-ui-smaller);
+  cursor: pointer;
+}
+
+.tf-peek button.tf-peek-prop-pick:hover {
+  color: var(--tf-ink);
+  background: var(--tf-hover);
+}
+
+.tf-peek-prop-note {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 1px;
+  font-size: var(--font-ui-smaller);
+  line-height: 1.35;
+  color: var(--tf-ink-soft);
+}
+
+.tf-peek-prop.is-mismatch .tf-peek-prop-note {
+  color: color-mix(in srgb, var(--color-orange) 70%, var(--tf-ink));
+}
+
+.tf-peek-prop-warn {
+  display: inline-flex;
+  order: -1;
+  --icon-size: 12px;
+}
+
+.tf-peek-prop.is-inherited .tf-peek-prop-value {
+  color: var(--tf-ink-soft);
+}
+
+.tf-peek .tf-peek-prop-clear,
+.tf-peek .tf-peek-prop-open,
+.tf-peek .tf-peek-prop-cal {
+  padding: 3px;
+  --icon-size: 13px;
+}
+
+/* A date property's calendar is TaskForge's own, beside the box. */
+.tf-peek-prop-input.is-date::-webkit-calendar-picker-indicator,
+.tf-peek-prop-input.is-datetime::-webkit-calendar-picker-indicator {
+  display: none;
+}
+
+.tf-peek .tf-peek-prop-cal.is-open {
+  color: var(--tf-mint);
+}
+
+/* --------------------------------------------------------------- foot */
+
+.tf-peek-foot {
+  flex: none;
+  padding: 8px var(--tf-peek-pad) 12px;
+  border-top: 1px solid var(--tf-rule);
+}
+
+.tf-peek-history {
+  margin-bottom: 8px;
+  font-size: var(--font-ui-smaller);
+  color: var(--tf-ink-soft);
+}
+
+.tf-peek-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tf-peek button.tf-peek-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 11px;
+  font-size: var(--font-ui-small);
+}
+
+.tf-peek button.tf-peek-action.is-app {
+  margin-left: auto;
+}
+
+.tf-peek-action-icon {
+  display: inline-flex;
+  --icon-size: 14px;
+  color: var(--tf-ink-soft);
+}
+
+/* Gone */
+.tf-peek-gone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 48px 24px;
+  text-align: center;
+}
+
+.tf-peek-gone .tf-empty-mark {
+  font-family: var(--tf-mono);
+  color: var(--tf-ink-faint);
+}
+
+.tf-peek-gone-title {
+  font-weight: 600;
+}
+
+.tf-peek-gone-hint {
+  font-size: var(--font-ui-small);
+  color: var(--tf-ink-soft);
+}
+
+.tf-peek button.tf-peek-gone-close {
+  margin-top: 10px;
+}
+
+/* Phones: bigger targets. */
+.tf-peek.is-phone button.tf-peek-chip {
+  height: 34px;
+  padding: 0 12px;
+}
+
+.tf-peek.is-phone button.tf-peek-picker-button {
+  height: 36px;
+  padding: 0 16px;
+}
+
+.tf-peek.is-phone .tf-peek-icon-button {
+  padding: 8px;
+}
+
+/* The checkbox keeps its look but takes a finger-sized tap. */
+.tf-peek.is-phone .tf-peek-titlerow > .tf-peek-check {
+  width: 36px;
+  height: 36px;
+  margin: -2px -8px 0 -8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tf-peek.is-phone button.tf-peek-action {
+  height: 38px;
+  justify-content: center;
+}
+
+/* Two buttons side by side, Open in TaskForge across the row under them. */
+.tf-peek.is-phone .tf-peek-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.tf-peek.is-phone .tf-peek-actions > .tf-peek-action.is-app {
+  grid-column: 1 / -1;
+  margin-left: 0;
+}
+
+.tf-peek.is-phone .tf-peek-rel {
+  min-height: 40px;
+}
+
+/* ----------------------------------------------------- details pane */
+
+.tf-main-shell {
+  display: flex;
+  height: 100%;
+  min-height: 0;
+}
+
+.tf-main-host {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+}
+
+.tf-details {
+  position: relative;
+  flex: 0 0 var(--tf-details-width, 380px);
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--background-modifier-border);
+  background: var(--background-primary);
+}
+
+.tf-details.is-open {
+  animation: tf-details-in 200ms ease-out;
+}
+
+@keyframes tf-details-in {
+  from { opacity: 0; transform: translateX(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+.tf-details-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.tf-details .tf-peek-head {
+  padding-top: 14px;
+}
+
+/* Room for Obsidian's status bar, which floats over the corner (set from pane.ts). */
+.tf-details .tf-peek-foot {
+  padding-bottom: calc(12px + var(--tf-details-under, 0px));
+}
+
+.tf-details-handle {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  left: -4px;
+  width: 8px;
+  cursor: col-resize;
+}
+
+.tf-details-handle::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 3px;
+  width: 2px;
+  background: transparent;
+  transition: background-color 120ms ease;
+}
+
+.tf-details-handle:hover::after,
+.tf-details.is-resizing .tf-details-handle::after,
+.tf-details-handle:focus-visible::after {
+  background: var(--tf-mint);
+}
+
+.tf-details-handle:focus-visible {
+  outline: none;
+}
+
+.tf-details.is-resizing {
+  user-select: none;
+}
+
+/* The task the pane shows, marked in the list. */
+.tf-view .tf-row.is-selected {
+  background: color-mix(in srgb, var(--tf-mint) var(--tf-select-mix), transparent);
+}
+
+
+/* ------------------------------------------------------ hover preview */
+
+.popover.hover-popover.tf-peek-hover {
+  width: 320px;
+  max-height: none;
+  min-height: 0;
+}
+
+/* Obsidian fades a preview in. Going from one task to the next, the same
+   card slides over (see glide in hover.ts); a card opened just after another
+   closed appears at once, as tooltips do; and with reduced motion it never
+   fades. An important declaration outranks the fade's animation. */
+.popover.hover-popover.tf-peek-hover.is-switch {
+  opacity: 1 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .popover.hover-popover.tf-peek-hover {
+    opacity: 1 !important;
+  }
+}
+
+.tf-peek-hover .markdown-embed,
+.tf-peek-hover .markdown-preview-view {
+  display: none;
+}
+
+.tf-peek-hover-body {
+  padding: 12px 14px 10px;
+  color: var(--tf-ink);
+}
+
+.tf-peek-hover-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.tf-peek-hover .tf-peek-hover-check {
+  margin-top: 2px;
+}
+
+.tf-peek-hover-title {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--font-ui-medium);
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.tf-peek-hover-body.is-closed .tf-peek-hover-title {
+  color: var(--tf-ink-soft);
+  text-decoration: line-through;
+}
+
+.tf-peek-hover-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  margin: 6px 0 0 24px;
+  font-size: var(--font-ui-smaller);
+  color: var(--tf-ink-soft);
+}
+
+.tf-peek-hover-label {
+  color: var(--tf-ink-soft);
+}
+
+.tf-peek-hover-value {
+  color: var(--tf-ink);
+}
+
+.tf-peek-hover-fact.is-overdue .tf-peek-hover-value {
+  color: var(--tf-overdue-text);
+}
+
+.tf-peek-hover-fact.is-today .tf-peek-hover-value {
+  color: color-mix(in srgb, var(--tf-mint) 80%, var(--tf-ink));
+}
+
+.tf-peek-hover-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 8px 0 0 24px;
+}
+
+.tf-peek-hover-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 5px;
+  background: var(--background-modifier-hover);
+  color: var(--tf-ink-soft);
+  font-size: var(--font-ui-smaller);
+  white-space: nowrap;
+}
+
+.tf-peek-hover-chip.is-prop {
+  background: transparent;
+  border: 1px solid var(--tf-rule);
+}
+
+.tf-peek-hover-chip.is-mismatch {
+  border-style: dotted;
+}
+
+.tf-peek-hover-desc {
+  margin: 8px 0 0 24px;
+  font-size: var(--font-ui-small);
+  line-height: 1.5;
+  color: var(--tf-ink-soft);
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tf-peek-hover-rel {
+  margin: 6px 0 0 24px;
+  font-size: var(--font-ui-smaller);
+  color: var(--tf-ink-soft);
+}
+
+.tf-peek-hover-where {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--tf-rule);
+  font-size: var(--font-ui-smaller);
+  color: var(--tf-ink-soft);
+}
+
+.tf-peek-hover-where-icon {
+  display: inline-flex;
+  --icon-size: 12px;
+}
+
+.tf-peek-hover-gone {
+  font-size: var(--font-ui-small);
+  color: var(--tf-ink-soft);
+}
+
+/* --------------------------------------------------------- filter box */
+
+.tf-filter {
+  flex: none;
+  padding: 2px 12px 8px;
+}
+
+.tf-filter.is-main {
+  padding: 0 var(--tf-pad) 10px;
+}
+
+.tf-filter-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 30px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  background: var(--background-modifier-form-field);
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.tf-filter.is-main .tf-filter-field {
+  max-width: 440px;
+}
+
+.tf-filter-field:focus-within {
+  border-color: var(--background-modifier-border-focus);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--tf-mint) 30%, transparent);
+}
+
+.tf-filter-icon {
+  display: inline-flex;
+  flex: none;
+  margin: 0 2px 0 8px;
+  --icon-size: 14px;
+  color: var(--tf-ink-faint);
+}
+
+.tf-filter input.tf-filter-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 6px;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  font-size: var(--font-ui-small);
+}
+
+.tf-filter input.tf-filter-input:focus {
+  box-shadow: none;
+}
+
+.tf-filter input.tf-filter-input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.tf-filter .tf-filter-clear {
+  flex: none;
+  margin-right: 3px;
+  padding: 3px;
+  --icon-size: 13px;
+  color: var(--tf-ink-soft);
+}
+
+.tf-filter-under {
+  display: none;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.tf-filter.is-active .tf-filter-under {
+  display: flex;
+}
+
+.tf-filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.tf-filter-chip {
+  --tf-chip-hue: var(--tf-ink-faint);
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  height: 22px;
+  max-width: 100%;
+  padding: 0 2px 0 7px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--tf-chip-hue) 12%, transparent);
+  color: color-mix(in srgb, var(--tf-chip-hue) 62%, var(--tf-ink));
+  font-size: var(--font-ui-smaller);
+  font-weight: 500;
+}
+
+.tf-filter-chip.is-text { --tf-chip-hue: var(--tf-ink-soft); }
+.tf-filter-chip.is-tag { --tf-chip-hue: var(--tf-hue-tag); }
+.tf-filter-chip.is-context { --tf-chip-hue: var(--tf-hue-context); }
+.tf-filter-chip.is-project { --tf-chip-hue: var(--tf-hue-project); }
+
+.tf-filter-chip-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tf-filter button.tf-filter-chip-remove {
+  display: inline-flex;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+  --icon-size: 12px;
+  cursor: pointer;
+  opacity: 0.75;
+  justify-content: center;
+  align-items: center;
+}
+
+.tf-filter button.tf-filter-chip-remove:hover,
+.tf-filter button.tf-filter-chip-remove:focus-visible {
+  opacity: 1;
+  background: color-mix(in srgb, var(--tf-chip-hue) 18%, transparent);
+}
+
+.tf-filter-count {
+  flex: none;
+  line-height: 22px;
+  font-size: var(--font-ui-smaller);
+  color: var(--tf-ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.tf-filter-empty {
+  padding-top: 40px;
+}
+
+.tf-view button.tf-filter-empty-clear {
+  margin-top: 12px;
+}
+
+.is-phone .tf-filter-field {
+  height: 38px;
+}
+
+/* 60-polish.css */
+/*
+ * Launch polish: the first-run empty state, files that couldn't be read,
+ * the live region for screen readers, finger-sized targets on phones and
+ * the fade that says a strip of tabs scrolls.
+ */
+
+/* ------------------------------------------------------- the first run */
+
+.tf-first-run .tf-empty-hint {
+  max-width: 21em;
+}
+
+.tf-first-run.is-main {
+  padding-top: 72px;
+}
+
+.tf-first-run.is-main .tf-empty-title {
+  margin: 0;
+  font-size: var(--font-ui-large);
+}
+
+.tf-first-run.is-main .tf-empty-hint {
+  font-size: var(--font-ui-small);
+}
+
+.tf-view code.tf-first-run-code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--tf-ink) 7%, transparent);
+  color: var(--tf-ink);
+  font-family: var(--tf-mono);
+  font-size: 0.95em;
+  white-space: nowrap;
+}
+
+.tf-first-run-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.tf-view button.tf-first-run-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--font-ui-small);
+}
+
+.tf-first-run-icon {
+  display: inline-flex;
+  --icon-size: 14px;
+}
+
+.tf-first-run-keys {
+  margin-top: 6px;
+  font-size: var(--font-ui-smaller);
+  color: var(--tf-ink-soft);
+}
+
+/* ---------------------------------------------- files that need a look */
+
+.tf-view button.tf-problems-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 32px;
+  height: auto;
+  padding: 6px 12px;
+  border: none;
+  border-top: 1px solid var(--tf-rule);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--tf-ink-soft);
+  font-size: var(--font-ui-smaller);
+  font-weight: 400;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tf-view button.tf-problems-line:hover {
+  background: var(--tf-hover);
+  color: var(--tf-ink);
+}
+
+.tf-view button.tf-problems-line:focus-visible {
+  outline: 2px solid var(--tf-mint);
+  outline-offset: -2px;
+}
+
+/* Over the desktop status bar, as the footer is, when it's the last line. */
+body:not(.is-mobile) .mod-right-split .tf-view button.tf-problems-line:last-child {
+  padding-bottom: calc(6px + var(--tf-status-bar-room, 28px));
+}
+
+.is-mobile .workspace-drawer .tf-view button.tf-problems-line:last-child {
+  padding-bottom: 48px;
+}
+
+.tf-problems-icon {
+  display: inline-flex;
+  flex: none;
+  --icon-size: 14px;
+  color: var(--text-warning);
+}
+
+.tf-problems-text {
+  flex: 1;
+  min-width: 0;
+  white-space: normal;
+}
+
+.tf-problems-more {
+  flex: none;
+  color: var(--text-accent);
+}
+
+ul.tf-problems-list {
+  margin: 8px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tf-problems-item {
+  padding: 8px 0;
+  border-top: 1px solid var(--background-modifier-border);
+}
+
+.tf-problems-item:first-child {
+  border-top: none;
+}
+
+.tf-problems-path,
+.tf-space-problem-path {
+  font-family: var(--font-monospace);
+  font-size: var(--font-ui-smaller);
+  color: var(--text-normal);
+  overflow-wrap: anywhere;
+}
+
+.tf-problems-reason {
+  margin-top: 2px;
+  font-size: var(--font-ui-small);
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.tf-problems-lead {
+  margin: 0 0 4px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.tf-settings-problems {
+  margin: 0 0 18px;
+  padding: 12px 14px 8px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+}
+
+.tf-settings-problems-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.tf-settings-problems-hint {
+  margin-bottom: 4px;
+  font-size: var(--font-ui-smaller);
+  color: var(--text-muted);
+}
+
+.tf-space-problem .tf-space-problem-path {
+  max-width: 24em;
+  margin-top: 4px;
+  color: var(--tf-ink-soft);
+}
+
+.tf-problem-notice-title {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.tf-problem-notice-line + .tf-problem-notice-line {
+  margin-top: 4px;
+}
+
+/* ------------------------------------------------- screen reader voice */
+
+.tf-announcer {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ------------------------------------------------------------- focus */
+
+/* The filter box shows Obsidian's own focus ring around the whole field. */
+.tf-filter-field:focus-within {
+  border-color: var(--background-modifier-border-focus);
+  box-shadow: 0 0 0 2px var(--background-modifier-border-focus);
+}
+
+/* Find a task: its checkboxes take the keyboard too. */
+.tf-find .tf-check.is-actionable:focus-visible,
+.tf-card .tf-check.is-actionable:focus-visible {
+  outline: 2px solid var(--tf-mint);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ------------------------------------------- strips that scroll sideways */
+
+/*
+ * The sidebar's space tabs and the phone's space switcher scroll sideways
+ * when they don't fit. A soft fade at an edge says there's more that way.
+ * The selected tab is brought in clear of the fade, not under it.
+ */
+.tf-spaces,
+.tf-switcher {
+  scroll-padding-inline: 28px;
+}
+
+.tf-spaces.has-more-end,
+.tf-switcher.has-more-end {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+}
+
+.tf-spaces.has-more-start,
+.tf-switcher.has-more-start {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 28px);
+  mask-image: linear-gradient(to right, transparent, #000 28px);
+}
+
+.tf-spaces.has-more-start.has-more-end,
+.tf-switcher.has-more-start.has-more-end {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent);
+}
+
+/* ---------------------------------------------------------- phones */
+
+/*
+ * A finger needs about 44px. Checkboxes and small icon buttons keep their
+ * look and take a 44px tap area around them instead of growing.
+ */
+.is-phone .tf-check.is-actionable,
+.is-phone .tf-open-main,
+.is-phone .tf-footer-hide,
+.is-phone .tf-embed-action,
+.is-phone .tf-line-button,
+.is-phone .tf-peek-icon-button,
+.is-phone .tf-peek button.tf-peek-where,
+.is-phone .tf-filter .tf-filter-clear,
+.is-phone .tf-row-action,
+.is-phone .tf-main-action,
+.is-phone .tf-msection-action,
+.is-phone .tf-column-add,
+.is-phone .tf-find .tf-find-done {
+  position: relative;
+}
+
+.is-phone .tf-check.is-actionable::after,
+.is-phone .tf-open-main::after,
+.is-phone .tf-footer-hide::after,
+.is-phone .tf-embed-action::after,
+.is-phone .tf-line-button::after,
+.is-phone .tf-peek-icon-button::after,
+.is-phone .tf-peek button.tf-peek-where::after,
+.is-phone .tf-filter .tf-filter-clear::after,
+.is-phone .tf-row-action::after,
+.is-phone .tf-main-action::after,
+.is-phone .tf-msection-action::after,
+.is-phone .tf-column-add::after,
+.is-phone .tf-find .tf-find-done::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100%, 44px);
+  height: max(100%, 44px);
+  transform: translate(-50%, -50%);
+}
+
+/* Space tabs, group headings and section headings: 44px tall rows. */
+.is-phone .tf-view button.tf-space-tab {
+  height: 44px;
+  min-width: 44px;
+  justify-content: center;
+}
+
+.is-phone .tf-view .tf-group-header,
+.is-phone .tf-view button.tf-msection-toggle,
+.is-phone .tf-view button.tf-column-toggle,
+.is-phone .tf-view button.tf-switcher-item,
+.is-phone .tf-view button.tf-more {
+  min-height: 44px;
+}
+
+.is-phone .tf-view .tf-group-header {
+  align-items: center;
+}
+
+.is-phone .tf-filter-field {
+  height: auto;
+}
+
+.is-phone .tf-filter input.tf-filter-input {
+  height: 44px;
+  font-size: var(--font-ui-medium);
+}
+
+.is-phone .tf-space-add,
+.is-phone .tf-group-add {
+  position: relative;
+}
+
+.is-phone .tf-space-add::after,
+.is-phone .tf-group-add::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100%, 44px);
+  height: max(100%, 44px);
+  transform: translate(-50%, -50%);
+}
+
+.is-phone .tf-view .tf-row {
+  min-height: 44px;
+}
+
+.is-phone .tf-view a.tf-footer-link {
+  min-height: 44px;
+}
+
+/* The footer's close button sits at the edge: its tap area grows inwards. */
+.is-phone .tf-footer-hide::after {
+  left: auto;
+  right: 0;
+  transform: translateY(-50%);
+}
+
+/*
+ * Obsidian shows any aria-label as a tooltip. Lists, boards, columns and
+ * panels carry theirs for screen readers, not to float "Planned, 1 task"
+ * over the empty space below a column. A note's or event's row says out
+ * loud what it already shows. What else sits inside keeps its own.
+ */
+.tf-view :is([role="list"], [role="group"], [role="region"], [role="tabpanel"], [role="tablist"], [role="search"]) {
+  --no-tooltip: true;
+}
+
+.tf-view :is([role="list"], [role="group"], [role="region"], [role="tabpanel"], [role="tablist"], [role="search"])
+  [aria-label]:not([role="list"], [role="group"], [role="region"], [role="tabpanel"], [role="tablist"], [role="search"], .tf-note-row, .tf-event-row) {
+  --no-tooltip: false;
+}
+
+/*
+ * A space's tab says its name and count already; its label ("Work, 9 open")
+ * shows as a tooltip only when the name is cut off (tabTooltip.ts).
+ */
+.tf-view [role="tablist"] button:is(.tf-space-tab, .tf-rail-item, .tf-switcher-item):not(.is-cut) {
+  --no-tooltip: true;
+}
