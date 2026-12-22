@@ -2,6 +2,11 @@
 
 What changed in each release of TaskForge for Obsidian. Versions match the tags on GitHub.
 
+## 1.0.4
+
+- Setting a cancelled task to Cancelled again adds today's cancelled date when it has none, as the TaskForge app does.
+- Small code changes for Obsidian's community review.
+
 ## 1.0.3
 
 - Suggestions while you type a task line always offer a weekly repeat on today's weekday and a monthly one on today's date. With Obsidian set to another language, these two could go missing.
