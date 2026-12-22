@@ -2,6 +2,10 @@
 
 What changed in each release of TaskForge for Obsidian. Versions match the tags on GitHub.
 
+## 1.0.2
+
+- No changes to how the plugin works.
+
 ## 1.0.1
 
 - Settings show up in Obsidian's own settings search, on Obsidian 1.13 and newer.
