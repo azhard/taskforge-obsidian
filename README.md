@@ -147,7 +147,6 @@ Nothing about the app is written into your notes, the starter note included, and
 - When a moved card has subtasks, the app asks whether they should move too; the plugin moves the card alone.
 - In the task card: setting a duration (it can be removed).
 - A filter box in spaces embedded in notes.
-- Testing on a real phone. The phone layout has been checked in Obsidian's own phone mode on desktop.
 - Spaces with more than 400 tasks show the first 400, with a line saying so.
 
 A few rare completion cases aren't ported yet, and the plugin says so rather than guess: giving a task note a new task id when the vault stamps ids, reopening a task note from an archive folder, a space with its own archive folder, and dated archive paths. For these, it points you to the TaskForge app.

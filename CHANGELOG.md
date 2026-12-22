@@ -2,6 +2,11 @@
 
 What changed in each release of TaskForge for Obsidian. Versions match the tags on GitHub.
 
+## 1.0.3
+
+- Suggestions while you type a task line always offer a weekly repeat on today's weekday and a monthly one on today's date. With Obsidian set to another language, these two could go missing.
+- Changes for Obsidian's community review. Nothing else looks or works differently.
+
 ## 1.0.2
 
 - No changes to how the plugin works.
