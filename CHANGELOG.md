@@ -2,6 +2,31 @@
 
 What changed in each release of TaskForge for Obsidian. Versions match the tags on GitHub.
 
+## 1.0.5
+
+Faster:
+
+- Tasks show much sooner when Obsidian opens, most of all on phones and in large vaults. The plugin now remembers on your device what it read, so it no longer goes through every note each time.
+- The first start after this update, or after your settings change, is faster too. Notes that look like they hold tasks are read first and your tasks show, then the rest are checked quietly while you work. If that takes a moment, a line at the bottom says how far it is.
+- Notes are read straight from disk on desktop again, which had stopped working in 1.0.3.
+- A task shows as done the moment you tick it. If the change can't be made, the tick goes back and a notice says why.
+- Views redraw only when something they show has changed, so working in a note with TaskForge open is smoother.
+- Less memory used in large vaults: Obsidian no longer keeps a copy of every note's text because of the plugin.
+
+Fixed:
+
+- Ticking or editing a task within about two seconds of typing in the same note could mix up the lines around it, or lose the tick. What you typed is now saved first, and the change is made in the open note.
+- With TaskForge's settings folder moved or renamed, the New task and edit windows didn't open, and the status menu could list the wrong statuses. Everything now uses the folder the plugin found, or the one you set.
+- A task you typed a moment ago can be ticked right away, with no "No task with the id" message, and your cursor stays where it was.
+- Tasks in notes that start with a byte order mark (some Windows apps add one) can be ticked.
+- Going to another note right after typing no longer gives the first note the second one's tasks.
+- A `taskforge` block that shows every task no longer goes blank after you scroll far away and back, and a board in a note stays scrolled where it was.
+- Picking a suggested date right after typing its last letter no longer leaves that letter behind.
+- Add in the New task window works again after the vault is read again.
+- Ticking the last subtask no longer makes the plugin read the whole vault again.
+
+New setting: Remember notes between starts. It's on. Turning it off deletes what was kept on the device. Nothing is added to your vault either way.
+
 ## 1.0.4
 
 - Setting a cancelled task to Cancelled again adds today's cancelled date when it has none, as the TaskForge app does.
